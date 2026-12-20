@@ -1,0 +1,115 @@
+package com.geonotify.attendance
+
+import android.accessibilityservice.AccessibilityService
+import android.app.KeyguardManager
+import android.content.*
+import android.os.*
+import android.provider.Settings
+import android.view.accessibility.*
+
+/** Best-effort UI integration. No hidden APIs, lock-screen bypass, or automatic retries after a send click. */
+class WhatsAppService : AccessibilityService() {
+    companion object {
+        private const val WA = "com.whatsapp"
+        fun isEnabled(c: Context): Boolean {
+            val expected = ComponentName(c,WhatsAppService::class.java)
+            return Settings.Secure.getString(c.contentResolver,Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty().split(':').any { ComponentName.unflattenFromString(it) == expected }
+        }
+    }
+    private enum class Stage { OPEN, SEARCH, RESULTS, CHAT, SEND }
+    private val handler = Handler(Looper.getMainLooper())
+    private var stage = Stage.OPEN
+    private var activeDay: String? = null
+    private var deadline = 0L
+    private var nextAction = 0L
+    private var lastOpen = 0L
+    private val poll = object : Runnable {
+        override fun run() { try { step() } catch (e: Exception) { android.util.Log.e("GeoNotifySend", "Automation exception", e); activeDay?.let { fail(it,"WhatsApp interface unavailable") } }; handler.postDelayed(this,1000L) }
+    }
+    override fun onServiceConnected() { super.onServiceConnected(); android.util.Log.i("GeoNotifySend", "SERVICE CONNECTED"); handler.removeCallbacks(poll); handler.post(poll) }
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) { /* Polling avoids re-entrant UI actions. */ }
+    override fun onInterrupt() { activeDay?.let { fail(it,"Accessibility interrupted") } }
+    override fun onDestroy() { handler.removeCallbacksAndMessages(null); super.onDestroy() }
+    private fun unlocked(): Boolean = !getSystemService(KeyguardManager::class.java).isKeyguardLocked && getSystemService(PowerManager::class.java).isInteractive
+    private fun fail(day: String, reason: String) {
+        android.util.Log.w("GeoNotifySend", "Failed: $reason")
+        val a = Store.sendJob(this,day)
+        if (a != null && Store.sendTransition(this,day,setOf(Store.PENDING),Store.MANUAL,reason)) Notices.arrival(this,a,"$reason. Open GeoNotify to review and send manually.")
+        activeDay = null; stage = Stage.OPEN
+    }
+    private fun ids(root: AccessibilityNodeInfo, vararg names: String): List<AccessibilityNodeInfo> = names.flatMap { root.findAccessibilityNodeInfosByViewId("$WA:id/$it") ?: emptyList() }.filter { it.isVisibleToUser && it.packageName?.toString() == WA }
+    private fun exact(nodes: List<AccessibilityNodeInfo>, value: String) = nodes.filter { it.text?.toString() == value }
+    private fun click(node: AccessibilityNodeInfo): Boolean {
+        var n: AccessibilityNodeInfo? = node
+        repeat(5) { val current = n ?: return false; if (current.packageName?.toString() != WA) return false; if (current.isClickable && current.isEnabled) return current.performAction(AccessibilityNodeInfo.ACTION_CLICK); n = current.parent }
+        return false
+    }
+    private fun setText(node: AccessibilityNodeInfo, value: String): Boolean = node.isEditable && node.isEnabled && node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,value) })
+    private fun chatHeader(root: AccessibilityNodeInfo, group: String): Boolean = exact(ids(root,"conversation_contact_name","conversation_contact_name_text"),group).size == 1
+    private fun step() {
+        val a = Store.nextSend(this)
+        if (a != null) {
+            android.util.Log.d("GeoNotifySend",
+                "Job=${a.day}, state=${a.state}, stage=$stage, window=${rootInActiveWindow?.packageName}")
+        }
+        if (a == null || a.state != Store.PENDING) { activeDay = null; stage = Stage.OPEN; return }
+        if (!a.day.startsWith("manual_") && (!Store.enabled(this) || !Store.auto(this) || !Store.config(this).eligible(Rule.now()))) { fail(a.day,"Automatic sending disabled or outside time window"); return }
+        if (!unlocked()) { if (activeDay != null) fail(a.day,"Phone locked during sending"); return }
+        val now = SystemClock.elapsedRealtime()
+        if (a.day.startsWith("manual_") && Store.config(this).group != a.group) { fail(a.day,"Configured group changed"); return }
+        if (activeDay != a.day) { activeDay = a.day; stage = Stage.OPEN; deadline = now + 35_000; nextAction = now; lastOpen = 0 }
+        if (now > deadline) { fail(a.day,"WhatsApp navigation timed out"); return }
+        if (now < nextAction) return
+        val root = rootInActiveWindow
+        if (root?.packageName?.toString() != WA) {
+            if (stage != Stage.OPEN) { fail(a.day,"WhatsApp left the foreground"); return }
+            if (lastOpen == 0L || now-lastOpen > 8000L) {
+                val launch = packageManager.getLaunchIntentForPackage(WA) ?: run { fail(a.day,"WhatsApp not installed"); return }
+                lastOpen = now; startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); nextAction = now+1500
+            }
+            return
+        }
+        when (stage) {
+            Stage.OPEN -> {
+                if (chatHeader(root,a.group)) { stage = Stage.CHAT; return }
+                // Do not navigate out of a different open chat or overwrite a search/draft.
+                if (ids(root,"entry").isNotEmpty()) { if (performGlobalAction(GLOBAL_ACTION_BACK)) nextAction = now+1000; return }
+                val search = ids(root,"menuitem_search","search_button").singleOrNull() ?: return
+                if (click(search)) { stage = Stage.SEARCH; nextAction = now+700 }
+            }
+            Stage.SEARCH -> {
+                val search = ids(root,"search_src_text","search_input").filter { it.isEditable }.singleOrNull() ?: return
+                val existing = search.text?.toString().orEmpty()
+                if (existing.isNotBlank() && existing != a.group && !search.isShowingHintText) { fail(a.day,"Existing WhatsApp search not overwritten"); return }
+                if (setText(search,a.group)) { stage = Stage.RESULTS; nextAction = now+1500 }
+            }
+            Stage.RESULTS -> {
+                val matches = exact(ids(root,"conversations_row_contact_name","contactpicker_row_name","search_result_name"),a.group)
+                if (matches.size > 1) { fail(a.day,"Multiple matching chats; select group manually"); return }
+                val match = matches.singleOrNull() ?: return
+                if (click(match)) { stage = Stage.CHAT; nextAction = now+900 }
+            }
+            Stage.CHAT -> {
+                if (!chatHeader(root,a.group)) return
+                val entry = ids(root,"entry").filter { it.isEditable }.singleOrNull() ?: return
+                val existing = entry.text?.toString().orEmpty()
+                if (existing.isNotBlank() && !entry.isShowingHintText) { fail(a.day,"Existing WhatsApp draft not overwritten"); return }
+                if (setText(entry,a.message)) { stage = Stage.SEND; nextAction = now+700 }
+            }
+            Stage.SEND -> {
+                if (!chatHeader(root,a.group)) { fail(a.day,"Chat title changed"); return }
+                val entry = ids(root,"entry").filter { it.isEditable }.singleOrNull() ?: return
+                if (entry.text?.toString() != a.message) { fail(a.day,"Message composer changed"); return }
+                val send = ids(root,"send").singleOrNull() ?: return
+                if (!send.isEnabled || !send.isClickable) return
+                // Commit before the click. A crash cannot cause a second automatic send.
+                if (!Store.sendTransition(this,a.day,setOf(Store.PENDING),Store.ATTEMPT,"Send attempt started; verify WhatsApp before retrying")) return
+                val clicked = send.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+                if (clicked) Store.sendTransition(this,a.day,setOf(Store.ATTEMPT),Store.CLICKED,"Send button clicked; delivery not verified")
+                Notices.arrival(this,a,if (clicked) "WhatsApp Send clicked. Delivery is not verified." else "Send result uncertain. Check WhatsApp before retrying.")
+                android.util.Log.i("GeoNotifySend", "Send click result: $clicked")
+                activeDay = null; stage = Stage.OPEN
+            }
+        }
+    }
+}

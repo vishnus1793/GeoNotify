@@ -1,0 +1,12 @@
+# GeoNotify 4.0 — experimental Android-only sender
+
+Source prototype, not a verified APK. The native dependency has not been downloaded or compiled in the authoring environment. The Go API and generated Java binding must be verified by building on your machine. Existing UI, preferences, geofence and rule code are retained; accessibility sender removed. WhatsApp settings adds pairing and status controls.
+
+## Build on Linux
+Install current Go (with automatic toolchain upgrades enabled), JDK 21, Android SDK and NDK (e.g. via sdkmanager). Set ANDROID_HOME and ANDROID_NDK_HOME to installed paths. Run `bash native/build.sh` to generate app/libs/whatsapp.aar. This initial dependency resolution uses latest upstream versions; retain go.mod and go.sum after successful resolution and pin for reproducible builds. Run `./gradlew :app:assembleDebug` with your existing wrapper (not included in archive). Install with adb install -r. Do not uninstall the old app; that deletes settings/history. Use the same signing key.
+
+## Pair
+Open GeoNotify > Settings > WhatsApp settings > Link WhatsApp account. Enter your own international number, request pairing code, then use WhatsApp Linked devices > Link a device > Link with phone number instead (availability varies). Keep the code private. Return to GeoNotify and refresh linked status. Revoke access from WhatsApp Linked devices if needed. Session database is in Android private no-backup storage, not separately encrypted by the app.
+
+## Test
+Use a private test group with a unique exact name. Save group, start monitoring, grant precise and background location, notifications, battery exemption as appropriate. Manual Send should queue without opening WhatsApp. Verify the message in the test group. Then test automatic geofence with phone locked during eligible schedule. Android/OEM restrictions may delay or kill the process. Existing monitor polls every 15 seconds; automatic pending jobs expire at the end of the configured window, manual jobs after 120 seconds. If network/group lookup fails before sending, the monitor can retry while eligible. Once a send is attempted, no automatic retry occurs on uncertainty, to avoid duplicates. SERVER_ACCEPTED is not recipient delivery. Manual copy/open remains an explicit fallback for recorded attendance. No server other than WhatsApp itself is required. No claim of production readiness or guaranteed sending. Unofficial integration can break or lead to account restrictions.

@@ -1,0 +1,19 @@
+<resources>
+    <style name="AppTheme" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#176B57</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#176B57</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F4F7F5</item>
+        <item name="android:navigationBarColor">#F4F7F5</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">#F4F7F5</item>
+    </style>
+    <style name="AppThemeDark" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#176B57</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:fontFamily">sans</item><item name="android:colorAccent">#78DCB9</item><item name="android:windowBackground">#111B18</item><item name="android:statusBarColor">#111B18</item><item name="android:navigationBarColor">#111B18</item>
+    </style>
+    <string name="accessibility_description">With your permission, GeoNotify opens WhatsApp, searches for your configured attendance group, verifies its exact title, and attempts to send only a locally recorded arrival message. No other chat content is saved. Disable this service at any time in Android Settings.</string>
+</resources>
