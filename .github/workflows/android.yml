@@ -47,32 +47,36 @@ jobs:
           go-version: "1.27.5"
           cache: false
 
-      # Android SDK
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: false
-
-      # Accept SDK licenses without broken-pipe errors
-      - name: Accept Android SDK licenses
+      # Use Android SDK already installed on GitHub runners
+      - name: Locate Android SDK
         shell: bash
         run: |
-          set +o pipefail
-          yes | sdkmanager --licenses
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "$SDK/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          test -x "$SDK/cmdline-tools/latest/bin/sdkmanager"
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --version
 
-      # Install required Android packages
       - name: Install Android SDK packages
         shell: bash
         run: |
-          set +o pipefail
+          set -eo pipefail
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
 
-          yes | sdkmanager \
+          # Avoid failing on a harmless SIGPIPE from yes.
+          set +o pipefail
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" \
             "platform-tools" \
             "platforms;android-34" \
             "platforms;android-35" \
             "build-tools;34.0.0" \
             "build-tools;35.0.0" \
             "ndk;${NDK_VERSION}"
+          result=${PIPESTATUS[1]}
+          set -o pipefail
+          exit "$result"
 
       # Configure Android NDK
       - name: Configure Android NDK
