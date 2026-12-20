@@ -10,4 +10,4 @@ go install golang.org/x/mobile/cmd/gobind@latest
 go mod tidy
 gomobile init
 mkdir -p ../app/libs
-gomobile bind -target=android/arm64,android/arm -androidapi=29 -javapkg=com.geonotify.nativewa -o ../app/libs/whatsapp.aar ./bridge
+gomobile bind -target=android/arm64,android/arm,android/amd64 -androidapi=29 -javapkg=com.geonotify.nativewa -o ../app/libs/whatsapp.aar ./bridge
