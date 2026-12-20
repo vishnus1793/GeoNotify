@@ -1,6 +1,23 @@
 .gradle/
 .idea/
-local.properties
+.kotlin/
 **/build/
+local.properties
 *.iml
+
+# Generated Android binaries
+*.apk
+*.aab
+*.aar
+
+# Signing credentials
 *.jks
+*.keystore
+keystore.properties
+
+# Sensitive files
+.env
+.env.*
+*.db
+*.db-shm
+*.db-wal
