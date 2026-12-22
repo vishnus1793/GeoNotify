@@ -1,0 +1,88 @@
+--- a/app/src/main/java/com/geonotify/attendance/MainActivity.kt
++++ b/app/src/main/java/com/geonotify/attendance/MainActivity.kt
+@@ -254,13 +254,7 @@
+         button(monitor,"Start / resume monitoring") { startMonitoring() }
+         add(monitor,text("${Store.config(this).summary()} · ${Store.activePoint(this)?.radius?.toInt() ?: 0} m radius\nOne IN and one OUT per day",14f,muted))
+             }
+-            "Permissions" -> { val perms=panel("Android permissions")
+-        button(perms,"Grant precise location / start monitoring") { startMonitoring() }
+-        button(perms,"Allow background location / restart support") { backgroundPermission() }
+-        if (Build.VERSION.SDK_INT >= 33) button(perms,"Allow attendance notifications") { requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS),12) }
+-        if (Build.VERSION.SDK_INT >= 31) button(perms,"Allow exact alarms (recommended)") { try { startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,Uri.parse("package:$packageName"))) } catch (_: Exception) { toast("Exact alarm settings unavailable") } }
+-        button(perms,"Battery optimization settings") { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
+-            }
++            "Permissions" -> permissionsPage()
+             "Office configuration" -> {
+                 val dest=panel("Office details"); val name=edit(dest,"Office name",cfg.name); addressField=edit(dest,"Office address",cfg.address)
+                 lat=field("Latitude"); lon=field("Longitude"); val d=Store.primaryLocation(this) ?: Destination(11.16091040942473,77.60765003370867); lat.setText(d.lat.toString()); lon.setText(d.lon.toString()); add(dest,text("Latitude",13f,muted)); add(dest,lat); add(dest,text("Longitude",13f,muted)); add(dest,lon)
+@@ -279,6 +273,70 @@
+         refresh()
+         if(screen in livePages) startPresence()
+     }
++    /** Reference-style permissions hub; permission actions remain Android-system controlled. */
++    private fun permissionsPage() {
++        add(body, text("Grant the required permissions for reliable attendance monitoring.", 15f, muted))
++        val borderColor = if (dark) Color.rgb(48, 66, 59) else Color.rgb(225, 233, 229)
++        val cardColor = if (dark) Color.rgb(16, 32, 28) else Color.WHITE
++        val tileColor = if (dark) Color.rgb(30, 65, 49) else Color.rgb(232, 246, 238)
++        val iconColor = if (dark) Color.rgb(140, 232, 176) else Color.rgb(15, 122, 74)
++
++        fun permissionRow(title: String, subtitle: String, iconId: Int, action: () -> Unit) {
++            val row = LinearLayout(this).apply {
++                orientation = LinearLayout.HORIZONTAL
++                gravity = android.view.Gravity.CENTER_VERTICAL
++                minimumHeight = dp(100)
++                setPadding(dp(15), dp(14), dp(15), dp(14))
++                background = GradientDrawable().apply {
++                    setColor(cardColor)
++                    cornerRadius = dp(23).toFloat()
++                    setStroke(dp(1), borderColor)
++                }
++                isClickable = true
++                isFocusable = true
++                foreground = ripple(23)
++                setOnClickListener { action() }
++                contentDescription = "$title. $subtitle"
++            }
++            val iconBox = FrameLayout(this).apply {
++                background = rounded(tileColor, 15)
++            }
++            iconBox.addView(ImageView(this).apply {
++                setImageResource(iconId)
++                setColorFilter(iconColor)
++                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
++            }, FrameLayout.LayoutParams(dp(31), dp(31), android.view.Gravity.CENTER))
++            row.addView(iconBox, LinearLayout.LayoutParams(dp(56), dp(56)))
++            val labels = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
++            labels.addView(text(title, 16f, ink, true).apply { setSingleLine(false) })
++            labels.addView(text(subtitle, 13f, muted).apply { setPadding(0, dp(4), 0, 0) })
++            row.addView(labels, LinearLayout.LayoutParams(0, -2, 1f).apply { leftMargin = dp(15); rightMargin = dp(8) })
++            row.addView(ImageView(this).apply {
++                setImageResource(R.drawable.ic_chevron)
++                setColorFilter(if (dark) Color.rgb(171, 207, 190) else muted)
++                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
++            }, LinearLayout.LayoutParams(dp(20), dp(20)))
++            body.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
++        }
++
++        permissionRow("Precise Location", "Allow precise location access to start monitoring", R.drawable.ic_perm_location) {
++            if (!fine()) askLocation(10)
++            else startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
++        }
++        permissionRow("Background Location", "Allow location access in the background for continuous monitoring", R.drawable.ic_perm_layers) {
++            backgroundPermission()
++        }
++        permissionRow("Exact Alarms", "Allow exact alarms for timely attendance notifications", R.drawable.ic_perm_bell) {
++            if (Build.VERSION.SDK_INT >= 31) {
++                try { startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName"))) }
++                catch (_: Exception) { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) }
++            } else toast("Exact alarm permission is not required on this Android version")
++        }
++        permissionRow("Battery Optimization", "Exclude the app from battery optimizations to keep monitoring active", R.drawable.ic_perm_battery) {
++            startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
++        }
++    }
++
+     /** Attendance Schedule layout aligned to the supplied reference screenshot.
+      * Views bind to the existing Config and save through Store.saveConfig().
+      */
