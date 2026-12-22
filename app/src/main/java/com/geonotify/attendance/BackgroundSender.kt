@@ -35,18 +35,35 @@ object BackgroundSender {
                 init(app)
                 val a=Store.nextSend(app) ?: return@execute
                 val manual=a.day.startsWith("manual_")
-                fun eligible() = a.group==Store.config(app).group && (manual || (Store.enabled(app) && Store.auto(app) && Store.config(app).eligible(Rule.now())))
+                val automaticOut=a.day.startsWith("exit_")
+                fun eligible() = a.group==Store.config(app).group && (manual || (Store.enabled(app) && Store.auto(app) &&
+                    if (automaticOut) Store.config(app).autoOut && Store.config(app).outEligible(Rule.now()) && Store.manualOutToday(app)==null
+                    else Store.config(app).eligible(Rule.now())))
                 if (!eligible()) { Store.sendTransition(app,a.day,setOf(Store.PENDING),Store.MANUAL,"Settings or schedule changed"); return@execute }
-                if (!linked) return@execute
-                val jid=runCatching { Bridge.resolve(a.group) }.getOrElse { return@execute }
+                if (!linked) {
+                    Store.status(app,"WhatsApp not linked; attendance waiting to send")
+                    android.util.Log.w("GeoNotifySend","Attendance pending: WhatsApp not linked")
+                    return@execute
+                }
+                val jid=runCatching { Bridge.resolve(a.group) }.getOrElse {
+                    Store.status(app,"Could not resolve WhatsApp group; check connection and group name")
+                    android.util.Log.w("GeoNotifySend","WhatsApp group lookup failed",it)
+                    return@execute
+                }
                 if (!eligible() || Store.nextSend(app)?.day!=a.day) return@execute
                 if (!Store.sendTransition(app,a.day,setOf(Store.PENDING),Store.ATTEMPT,"Protocol send started; do not retry uncertain attempts")) return@execute
                 try {
                     val id=Bridge.send(jid,a.message)
                     Store.sendTransition(app,a.day,setOf(Store.ATTEMPT),Store.ACCEPTED,"Server accepted message $id; delivery not verified")
                     Notices.arrival(app,a,"WhatsApp accepted the message; delivery not verified.")
-                } catch (_: Exception) { Notices.arrival(app,a,"Send outcome uncertain. Check WhatsApp before retrying.") }
-            } catch (e: Exception) { android.util.Log.w("GeoNotifySend","Background sender unavailable: ${e.javaClass.simpleName}") }
+                } catch (e: Exception) {
+                    android.util.Log.e("GeoNotifySend","Send outcome uncertain; never retry blindly",e)
+                    Notices.arrival(app,a,"Send outcome uncertain. Check WhatsApp before retrying.")
+                }
+            } catch (e: Exception) {
+                Store.status(app,"WhatsApp sender unavailable: ${e.javaClass.simpleName}")
+                android.util.Log.w("GeoNotifySend","Background sender unavailable",e)
+            }
             finally { lock?.let { if(it.isHeld) it.release() }; busy.set(false) }
         }
     }

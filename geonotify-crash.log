@@ -1,0 +1,752 @@
+--------- beginning of main
+12-20 20:56:16.766   547   547 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:am start -W -n com.geonotify.attendance/.MainActivity'
+--------- beginning of system
+12-20 20:56:16.797   696  1762 W ActivityTaskManager: callingPackage for (uid=2000, pid=8077) has no WPC
+12-20 20:56:16.798   696  1762 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@f8fdb4fb does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+--------- beginning of events
+12-20 20:56:16.800   696  1762 I wm_task_created: 36
+12-20 20:56:16.800  1143  1143 D RecentsView: onTaskDisplayChanged: 36, new displayId = 0
+12-20 20:56:16.803   539  1252 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0x70938ba2c030) with descriptor: '(not cached)'
+12-20 20:56:16.804   696  1762 I wm_task_moved: [36,36,0,1,3]
+12-20 20:56:16.804   696  1762 I wm_task_to_front: [0,36,0]
+12-20 20:56:16.804   696  1762 I wm_create_task: [0,36,36,0]
+12-20 20:56:16.804   696  1762 I wm_create_activity: [0,181536590,36,com.geonotify.attendance/.MainActivity,NULL,NULL,NULL,268435456]
+12-20 20:56:16.805   696  1762 I wm_task_moved: [36,36,0,1,3]
+12-20 20:56:16.806   696  1762 I wm_pause_activity: [0,211463198,com.google.android.apps.nexuslauncher/.NexusLauncherActivity,userLeaving=true,pauseBackTasks]
+12-20 20:56:16.807   696  1762 D CorePackageUpdate: onRecentTaskRemoved Removing task: 35
+12-20 20:56:16.807   696  1762 D CorePackageUpdate: Couldn't find a persistent state for task= 35
+12-20 20:56:16.808  1143  1143 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] -[]
+12-20 20:56:16.808  1143  1143 I wm_on_top_resumed_lost_called: [211463198,com.google.android.apps.nexuslauncher.NexusLauncherActivity,topStateChangedWhenResumed]
+12-20 20:56:16.809   696  1762 V ActivityTaskManager: TaskLaunchParamsModifier: phase=3 task=Task{dfb106f #36 type=standard A=10239:com.geonotify.attendance} activity=ActivityRecord{181536590 u0 com.geonotify.attendance/.MainActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@72504755 inherit-from-task=fullscreen non-freeform-task-display-area display-area=DefaultTaskDisplayArea@72504755 skip-bounds-fullscreen
+12-20 20:56:16.809   978  1027 V WindowManagerShell: Transition requested (#43): android.os.BinderProxy@17cb1ea TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=36 effectiveUid=10239 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.geonotify.attendance/.MainActivity } baseActivity=ComponentInfo{com.geonotify.attendance/com.geonotify.attendance.MainActivity} topActivity=ComponentInfo{com.geonotify.attendance/com.geonotify.attendance.MainActivity} origActivity=null realActivity=ComponentInfo{com.geonotify.attendance/com.geonotify.attendance.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=2830621 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@5493cdb} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{d1bd378 com.geonotify.attendance.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2337) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 43 }
+12-20 20:56:16.809   696  1762 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.geonotify.attendance/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+12-20 20:56:16.809   978  1027 W DisconnectHandler: No disconnect change found in the transition, not handling request.
+12-20 20:56:16.809   978  1027 V ShellDesktopMode: DesktopTasksController: skipping handleRequest reason=triggerTask's display doesn't support desktop mode
+12-20 20:56:16.809   978  1027 D ShellSplitScreen: logExit: no-op, mLoggerSessionId is null
+12-20 20:56:16.812   696  1279 W InputChannel-JNI: Channel already disposed.
+12-20 20:56:16.812  1143  1143 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused] -[state_user_active]
+12-20 20:56:16.813  1143  1143 D BaseActivity: Launcher flags updated: [state_started|state_window_focused] -[state_resumed|state_deferred_resumed]
+12-20 20:56:16.813  1143  1143 W SplitSelectStateCtor: Missing session instanceIds
+12-20 20:56:16.813  1143  1143 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-20 20:56:16.813  1143  1143 I wm_on_paused_called: [211463198,com.google.android.apps.nexuslauncher.NexusLauncherActivity,performPause,1]
+12-20 20:56:16.813   696   725 I am_uid_running: 10239
+12-20 20:56:16.813   978  1027 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=false, height=495
+12-20 20:56:16.814   696  1279 I AppsFilter: interaction: PackageSetting{26750a5 com.android.microdroid.empty_payload/10228} -> PackageSetting{6e3b226 com.geonotify.attendance/10239} BLOCKED
+12-20 20:56:16.815   696  1279 I wm_add_to_stopping: [0,211463198,com.google.android.apps.nexuslauncher/.NexusLauncherActivity,makeInvisible]
+12-20 20:56:16.816   696   722 I sysui_multi_action: [757,803,799,window_time_0,802,76]
+12-20 20:56:16.817   696  1279 V WindowManager: Defer transition id=43 for TaskFragmentTransaction=android.os.Binder@e9e9e67
+12-20 20:56:16.818   978  1083 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@c1d699a
+12-20 20:56:16.821   696   725 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@f8fdb4fb does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-20 20:56:16.822   696  1279 V WindowManager: Continue transition id=43 for TaskFragmentTransaction=android.os.Binder@e9e9e67
+12-20 20:56:16.823   696  1749 D CoreBackPreview: Window{5d2448b u0 Splash Screen com.geonotify.attendance}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8770414, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-20 20:56:16.823   696   957 D WindowManager: setClientSurface Surface(name=VRI-Splash Screen com.geonotify.attendance#575)/@0x96304bd for 5d2448b Splash Screen com.geonotify.attendance
+12-20 20:56:16.824   978  1027 V RecentTasksController: Notify recent tasks changed
+12-20 20:56:16.825   978  1027 D ShellDesktopMode: DesktopRepository(0): Removes freeform task: taskId=35
+12-20 20:56:16.825   978  1027 W ShellDesktopMode: DesktopRepository(0): No display id found for task: taskId=35
+12-20 20:56:16.825   978  1027 V RecentTasksController: Notify recent tasks changed
+12-20 20:56:16.826  1143  1143 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 20:56:16.826  1143  1143 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 20:56:16.830   978  1083 I Surface : Creating surface for consumer unnamed-978-30 with slotExpansion=1 for 64 slots
+12-20 20:56:16.830   978  1083 I Surface : Creating surface for consumer VRI[attendance]#21(BLAST Consumer)21 with slotExpansion=1 for 64 slots
+12-20 20:56:16.831   978  1083 I viewroot_draw_event: [VRI[attendance]18ee9c1,applyTransactionOnDraw applyImmediately]
+12-20 20:56:16.837   475   475 D Zygote  : Forked child process 8080
+12-20 20:56:16.838   696   732 I am_proc_start: [0,8080,10239,com.geonotify.attendance,next-top-activity,{com.geonotify.attendance/com.geonotify.attendance.MainActivity}]
+12-20 20:56:16.838   696   732 I ActivityManager: Start proc 8080:com.geonotify.attendance/u0a239 for next-top-activity {com.geonotify.attendance/com.geonotify.attendance.MainActivity}
+12-20 20:56:16.844  8080  8080 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10239/pid_8080
+12-20 20:56:16.848   696   822 I input_focus: [Focus leaving beb4831 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=NO_WINDOW]
+12-20 20:56:16.849  1143  1143 I input_focus: ViewRootImpl focus=false for com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity
+12-20 20:56:16.849  1143  1143 D BaseActivity: Launcher flags updated: [state_started] -[state_window_focused]
+12-20 20:56:16.851  8080  8080 I Zygote  : Process 8080 created for com.geonotify.attendance
+12-20 20:56:16.851  8080  8080 I tify.attendance: Late-enabling -Xcheck:jni
+12-20 20:56:16.888  8080  8080 I tify.attendance: Using generational CollectorTypeCMC GC.
+12-20 20:56:16.890  8080  8080 W tify.attendance: Unexpected CPU variant for x86: x86_64.
+12-20 20:56:16.890  8080  8080 W tify.attendance: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-20 20:56:16.915   978  1083 I viewroot_draw_event: [VRI[attendance]18ee9c1,reportDrawFinished seqId=1]
+12-20 20:56:16.917   978  1027 V RecentTasksController: Notify recent tasks changed
+12-20 20:56:16.920   696   722 V WindowManager: Sent Transition (#43) createdAt=12-20 20:56:16.799 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=36 effectiveUid=10239 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.geonotify.attendance/.MainActivity } baseActivity=ComponentInfo{com.geonotify.attendance/com.geonotify.attendance.MainActivity} topActivity=ComponentInfo{com.geonotify.attendance/com.geonotify.attendance.MainActivity} origActivity=null realActivity=ComponentInfo{com.geonotify.attendance/com.geonotify.attendance.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=2830621 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{892f0d6 Task{dfb106f #36 type=standard A=10239:com.geonotify.attendance}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{775ef57 com.geonotify.attendance.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2337) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 43 }
+12-20 20:56:16.920   696   722 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-20 20:56:16.920   696   722 V WindowManager:     info={id=43 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-20 20:56:16.920   696   722 V WindowManager:         {WCT{RemoteToken{892f0d6 Task{dfb106f #36 type=standard A=10239:com.geonotify.attendance}}} m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=36#572)/@0x9344c98 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-20 20:56:16.920   696   722 V WindowManager:         {WCT{RemoteToken{795ffc8 Task{16be115 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#35)/@0x657dd29 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-20 20:56:16.920   696   722 V WindowManager:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{962fa38}#45)/@0x5c78ab0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}
+12-20 20:56:16.920   696   722 V WindowManager:     ]}
+12-20 20:56:16.922   978  6660 V WindowManagerShell: onTransitionReady(transaction=2989297242269)
+12-20 20:56:16.926   978  1027 V RecentTasksController: generateList(getRecentTasks)
+12-20 20:56:16.926   978  1027 V RecentTasksController: initializeDesksMap - allDeskIds: []
+12-20 20:56:16.926   978  1027 V RecentTasksController: Task 36 is not an active desktop task
+12-20 20:56:16.926   978  1027 V RecentTasksController: Added fullscreen task: 36
+12-20 20:56:16.926   978  1027 V RecentTasksController: generateList - complete
+12-20 20:56:16.927   978  1027 V WindowManagerShell: onTransitionReady (#43) android.os.BinderProxy@17cb1ea: {id=43 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-20 20:56:16.927   978  1027 V WindowManagerShell:         {m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=36#572)/@0xc6d1043 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-20 20:56:16.927   978  1027 V WindowManagerShell:         {m=TO_BACK f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#35)/@0xc3686c0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-20 20:56:16.927   978  1027 V WindowManagerShell:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{962fa38}#45)/@0x8c60ff9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}
+12-20 20:56:16.927   978  1027 V WindowManagerShell:     ]}
+12-20 20:56:16.927  1143  1209 D PreloadThumbnailUseCase: Preloading thumbnails for task ids: [[id=36 windowingMode=1 user=0 lastActiveTime=2830621] null]
+12-20 20:56:16.927   978  1027 V WindowManagerShell: Playing animation for (#43) android.os.BinderProxy@17cb1ea@0
+12-20 20:56:16.928   978  1027 D ShellSplitScreen: startAnimation: transition=43 isSplitActive=false
+12-20 20:56:16.928   978  1027 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-20 20:56:16.928   978  1027 V ShellDesktopMode: DesktopMixedTransitionHandler: No pending desktop transition
+12-20 20:56:16.928   978  1027 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=43 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=36#572)/@0xc6d1043 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#35)/@0xc3686c0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{962fa38}#45)/@0x8c60ff9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}]}
+12-20 20:56:16.928   978  1027 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@be5b350 windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@d4fe949, appThread = android.app.IApplicationThread$Stub$Proxy@b90c24e, debugName = overlayBackTransition, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@be5b350 windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-20 20:56:16.928   978  1027 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@e2aaf6f, appThread = android.app.IApplicationThread$Stub$Proxy@87ab47c, debugName = LauncherToDream, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-20 20:56:16.928   978  1027 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@324d105, appThread = android.app.IApplicationThread$Stub$Proxy@d3ab55a, debugName = QuickstepDisplayMove, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} }}
+12-20 20:56:16.929   978  1027 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2dcd38b, appThread = android.app.IApplicationThread$Stub$Proxy@8fc9c68, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-20 20:56:16.929   978  1027 V WindowManagerShell:  Checking filter Pair{{types=[OPEN,TO_FRONT] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=freeform isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@252d243, appThread = null, debugName = DesktopWindowLimitUnminimize, filter = {types=[OPEN,TO_FRONT] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=freeform isCrossDisplayMove=false}]} }}
+12-20 20:56:16.929   978  1027 V WindowManagerShell:  Delegate animation for (#43) to null
+12-20 20:56:16.929   978  1027 V WindowManagerShell: start default transition animation, info = {id=43 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=36#572)/@0xc6d1043 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#35)/@0xc3686c0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{962fa38}#45)/@0x8c60ff9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}]}
+12-20 20:56:16.929   978  1027 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@b5d4eec animAttr=0x13 type=OPEN isEntrance=false
+12-20 20:56:16.929   978  1027 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@b4eb2b5 animAttr=0x12 type=OPEN isEntrance=true
+12-20 20:56:16.930   978  1027 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@f42c652
+12-20 20:56:16.930   978  1027 V ShellTaskOrganizer: Task appeared taskId=36 listener=FullscreenTaskListener
+12-20 20:56:16.931   978  1027 V ShellTaskOrganizer: Fullscreen Task Appeared: #36
+12-20 20:56:16.931   978  1027 D ShellPackageUpdate: PackageUpdateController: Setting handlePackageUpdate for task: 36
+12-20 20:56:16.931   696  2258 E TransitionChain: Can't collect into a chain with no transition
+12-20 20:56:16.932   978  1027 V RecentTasksController: Notify recent tasks changed
+12-20 20:56:16.939  1143  1143 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 20:56:16.940  1143  1143 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 20:56:16.959  8080  8080 I berberis: Initialized Berberis ((null)), version 16.0.0
+12-20 20:56:17.041   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.041   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.091   547   580 I adbd    : jdwp connection from 8080
+12-20 20:56:17.095  8080  8080 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-20 20:56:17.102   696  1749 I am_proc_bound: [0,8080,com.geonotify.attendance]
+12-20 20:56:17.104   696  1749 I am_uid_active: 10239
+12-20 20:56:17.111  8080  8080 D CompatChangeReporter: Compat change id reported: 242716250; UID 10239; state: ENABLED
+12-20 20:56:17.141   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.141   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.141   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.180  8080  8080 D nativeloader: Configuring clns-9 for other apk /data/app/~~f3moYMgm3MpEHxj0nKI5Nw==/com.geonotify.attendance-kcoqBHgC5shtIKnBwBSNwg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~f3moYMgm3MpEHxj0nKI5Nw==/com.geonotify.attendance-kcoqBHgC5shtIKnBwBSNwg==/lib/arm64:/data/app/~~f3moYMgm3MpEHxj0nKI5Nw==/com.geonotify.attendance-kcoqBHgC5shtIKnBwBSNwg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.geonotify.attendance
+12-20 20:56:17.235   978  1027 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#43) android.os.BinderProxy@17cb1ea@0
+12-20 20:56:17.237   696   722 V WindowManager: Finish Transition (#43): created at 12-20 20:56:16.799 collect-started=0.056ms request-sent=8.919ms started=13.461ms ready=116.905ms sent=119.739ms commit=16.677ms finished=438.064ms
+12-20 20:56:17.238  1143  1143 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-20 20:56:17.238   978  1258 D WallpaperService: onVisibilityChanged(false): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@6d3b4af
+12-20 20:56:17.239   978  1027 V WindowManagerShell: Track 0 became idle
+12-20 20:56:17.239   978  1027 V WindowManagerShell: All active transition animations finished
+12-20 20:56:17.241   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.241   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.251   696   726 I wm_wallpaper_surface: [0,0,Window{beb4831 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}]
+12-20 20:56:17.251  1143  1143 D SmartspaceInteractor: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+12-20 20:56:17.252  8080  8080 V GraphicsEnvironment: Currently set values for:
+12-20 20:56:17.252  8080  8080 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-20 20:56:17.252  8080  8080 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-20 20:56:17.252  8080  8080 V GraphicsEnvironment: com.geonotify.attendance is not listed in per-application setting
+12-20 20:56:17.253  8080  8080 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-20 20:56:17.253  1143  1143 I viewroot_draw_event: [VRI[NexusLauncherActivity]3e222f2,Not drawing due to not visible. Reason=!mAppVisible && !mForceDecorViewVisibility]
+12-20 20:56:17.254  8080  8080 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-20 20:56:17.273   696  1749 I wm_restart_activity: [0,181536590,36,com.geonotify.attendance/.MainActivity]
+12-20 20:56:17.273   696  1749 D CorePackageUpdate: Couldn't find a persistent state for task= 36
+12-20 20:56:17.274   696  1749 I wm_set_resumed_activity: [0,com.geonotify.attendance/.MainActivity,realStartActivityLocked - onActivityStateChanged]
+12-20 20:56:17.287   696  2258 I BroadcastQueue: BOOT_COMPLETED_BROADCAST_COMPLETION_LATENCY_REPORTED action:android.intent.action.BOOT_COMPLETED dispatchLatency:0 completeLatency:182 dispatchRealLatency:0 completeRealLatency:182 receiversSize:1 userId:0 userType:android.os.usertype.full.SYSTEM
+12-20 20:56:17.288  8080  8098 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-20 20:56:17.321  8080  8080 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-20 20:56:17.327  8080  8098 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+12-20 20:56:17.327  8080  8098 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+12-20 20:56:17.330  8080  8098 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-20 20:56:17.335  8080  8098 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-20 20:56:17.335  8080  8098 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-20 20:56:17.341   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.368  8080  8080 I tify.attendance: hiddenapi: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app, TargetSdkVersion=34) using reflection: allowed
+12-20 20:56:17.368  8080  8080 I tify.attendance: hiddenapi: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app, TargetSdkVersion=34) using reflection: allowed
+12-20 20:56:17.402  8080  8080 I wm_on_create_called: [181536590,com.geonotify.attendance.MainActivity,performCreate,71]
+12-20 20:56:17.409  8080  8080 I wm_on_start_called: [181536590,com.geonotify.attendance.MainActivity,handleStartActivity,1]
+12-20 20:56:17.415  8080  8080 I wm_on_resume_called: [181536590,com.geonotify.attendance.MainActivity,RESUME_ACTIVITY,5]
+12-20 20:56:17.422  8080  8080 W HWUI    : Unknown dataspace 0
+12-20 20:56:17.429   696  2258 W InputChannel-JNI: Channel already disposed.
+12-20 20:56:17.431  8080  8105 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-20 20:56:17.432  8080  8080 I wm_on_top_resumed_gained_called: [181536590,com.geonotify.attendance.MainActivity,topStateChangedWhenResumed]
+12-20 20:56:17.435   547   547 I adbd    : adbd service requested 'shell,v2,raw:dumpsys package com.google.android.gms'
+12-20 20:56:17.442   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.444  8080  8080 D VRI[MainActivity]: WindowInsets changed: 1080x2400 statusBars:[0,63,0,0] navigationBars:[0,0,0,63] mandatorySystemGestures:[0,63,0,84] 
+12-20 20:56:17.447  8080  8080 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@71acd43
+12-20 20:56:17.447   696  2258 D CoreBackPreview: Window{e318d3f u0 com.geonotify.attendance/com.geonotify.attendance.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b8a496a, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-20 20:56:17.448  8080  8080 I HWUI    : Using FreeType backend (prop=Auto)
+12-20 20:56:17.469   696  1749 D WindowManager: setClientSurface Surface(name=VRI-com.geonotify.attendance/com.geonotify.attendance.MainActivity#581)/@0x8d1f6f8 for e318d3f com.geonotify.attendance/com.geonotify.attendance.MainActivity
+12-20 20:56:17.472   696   726 I input_focus: [Focus request e318d3f com.geonotify.attendance/com.geonotify.attendance.MainActivity,reason=UpdateInputWindows]
+12-20 20:56:17.473  8080  8080 I Surface : Creating surface for consumer unnamed-8080-0 with slotExpansion=1 for 64 slots
+12-20 20:56:17.474  8080  8080 I Surface : Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+12-20 20:56:17.474  8080  8080 I viewroot_draw_event: [VRI[MainActivity]7ba94f9,applyTransactionOnDraw applyImmediately]
+12-20 20:56:17.500  3971  6665 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~XIrIZzJcUr-B3F1XrN4s6Q==/com.google.android.gms--f8-_8RROPQUcVVXbGTm1Q==/oat/x86_64/base.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-20 20:56:17.502  3971  6665 I artd    : GetBestInfo: dm (/data/app/~~XIrIZzJcUr-B3F1XrN4s6Q==/com.google.android.gms--f8-_8RROPQUcVVXbGTm1Q==/split_AdsDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-20 20:56:17.504  3971  3974 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~XIrIZzJcUr-B3F1XrN4s6Q==/com.google.android.gms--f8-_8RROPQUcVVXbGTm1Q==/oat/x86_64/split_CronetDynamite_installtime.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+12-20 20:56:17.505  3971  6665 I artd    : GetBestInfo: dm (/data/app/~~XIrIZzJcUr-B3F1XrN4s6Q==/com.google.android.gms--f8-_8RROPQUcVVXbGTm1Q==/split_DynamiteLoader_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-20 20:56:17.507  3971  3974 I artd    : GetBestInfo: dm (/data/app/~~XIrIZzJcUr-B3F1XrN4s6Q==/com.google.android.gms--f8-_8RROPQUcVVXbGTm1Q==/split_DynamiteModulesA_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-20 20:56:17.509  3971  6665 I artd    : GetBestInfo: dm (/data/app/~~XIrIZzJcUr-B3F1XrN4s6Q==/com.google.android.gms--f8-_8RROPQUcVVXbGTm1Q==/split_DynamiteModulesC_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-20 20:56:17.511  3971  6665 I artd    : GetBestInfo: dm (/data/app/~~XIrIZzJcUr-B3F1XrN4s6Q==/com.google.android.gms--f8-_8RROPQUcVVXbGTm1Q==/split_GoogleCertificates_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-20 20:56:17.513  3971  6665 I artd    : GetBestInfo: dm (/data/app/~~XIrIZzJcUr-B3F1XrN4s6Q==/com.google.android.gms--f8-_8RROPQUcVVXbGTm1Q==/split_MapsDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-20 20:56:17.515  3971  6665 I artd    : GetBestInfo: dm (/data/app/~~XIrIZzJcUr-B3F1XrN4s6Q==/com.google.android.gms--f8-_8RROPQUcVVXbGTm1Q==/split_MeasurementDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-20 20:56:17.518  3971  6665 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000013/dl-Appsearch.optional_264832100800.apk has no usable artifacts
+12-20 20:56:17.518  3971  6665 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk has no usable artifacts
+12-20 20:56:17.519  3971  6665 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.apk has no usable artifacts
+12-20 20:56:17.521  3971  6665 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000017/dl-IdentityCredentialsPlatform.optional_264832100800.apk has no usable artifacts
+12-20 20:56:17.522  3971  6665 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.apk has no usable artifacts
+12-20 20:56:17.524  3971  6665 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000016/dl-PlayCloudSearch.optional_264832100000.apk has no usable artifacts
+12-20 20:56:17.526  3971  6665 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/25A7B48A767BF947CB082116EB45FEA454DDDD48/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-20 20:56:17.529  3971  6665 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000a/dl-MlkitOcrCommon.optional_261136100800.apk has no usable artifacts
+12-20 20:56:17.530  3971  6665 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000018/dl-VisionOcr.optional_264832100000.apk has no usable artifacts
+12-20 20:56:17.532  3971  6665 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000009/dl-VisionOcr.optional_261136100000.apk has no usable artifacts
+12-20 20:56:17.535  3971  3974 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/7D265222389F40542CEBB97FCBF4DF9F52A2F8C3/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-20 20:56:17.537  3971  3974 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000008/dl-TfliteDynamiteDynamite.integ_264010405100800.apk has no usable artifacts
+12-20 20:56:17.540  3971  3974 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/A1C92EE6BA00A92D888D8C74502780D358A1BAC0/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-20 20:56:17.542   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.544  3971  3974 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-Appsearch.optional_261136100800.apk has no usable artifacts
+12-20 20:56:17.545  3971  3974 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.apk has no usable artifacts
+12-20 20:56:17.546  3971  3974 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000014/dl-MlkitBarcodeUi.optional_264832100800.apk has no usable artifacts
+12-20 20:56:17.549  3971  3974 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000e/dl-IdentityCredentialsPlatform.optional_261136100800.apk has no usable artifacts
+12-20 20:56:17.551  8080  8080 I viewroot_draw_event: [VRI[MainActivity]7ba94f9,reportDrawFinished seqId=1]
+12-20 20:56:17.551  3971  3974 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000c/dl-MlkitBarcodeUi.optional_261136100800.apk has no usable artifacts
+12-20 20:56:17.553  3971  3974 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000b/dl-PlayCloudSearch.optional_261136100000.apk has no usable artifacts
+12-20 20:56:17.554   696   722 I sysui_multi_action: [319,123,321,119,322,757,325,2830,757,761,758,7,759,1,806,com.geonotify.attendance,871,com.geonotify.attendance.MainActivity,904,com.android.shell,905,0,945,306,1320,12,1321,1]
+12-20 20:56:17.554   978  1047 I jank_cuj_events_begin_request: [39,1797780377554289000,2831368235179,2831368235418,]
+12-20 20:56:17.554   696   722 I wm_activity_launch_time: [0,181536590,com.geonotify.attendance/.MainActivity,757]
+12-20 20:56:17.554   696   722 I ActivityTaskManager: Displayed com.geonotify.attendance/.MainActivity for user 0: +757ms
+12-20 20:56:17.585   696   957 D CompatChangeReporter: Compat change id reported: 261072174; UID 10239; state: ENABLED
+12-20 20:56:17.587   696   822 I input_focus: [Focus entering e318d3f com.geonotify.attendance/com.geonotify.attendance.MainActivity,reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-20 20:56:17.587  8080  8080 I input_focus: ViewRootImpl focus=true for com.geonotify.attendance/com.geonotify.attendance.MainActivity
+12-20 20:56:17.642   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.642   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.680   696   832 I ImeTracker: com.geonotify.attendance:8461aa0e: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-20 20:56:17.682   696  1749 D InputMethodManagerService: Attach new input but force hide
+12-20 20:56:17.682   696  1749 I ImeTracker: com.geonotify.attendance:e00b97dc: onRequestHide at ORIGIN_SERVER reason HIDE_SOFT_INPUT fromUser false userId 0 displayId 0
+12-20 20:56:17.682  1499  1499 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2259 
+12-20 20:56:17.683   696  1749 I ImeTracker: com.geonotify.attendance:e00b97dc: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-20 20:56:17.683   696  1749 W InputChannel-JNI: Channel already disposed.
+12-20 20:56:17.683  1499  1499 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 0, locked = false
+12-20 20:56:17.683  1499  1499 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=com.geonotify.attendance, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-20 20:56:17.684  1499  1499 I AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():322 Update input view padding, isNavbarOverInputWindow=true, bottom inset=126
+12-20 20:56:17.685  1499  1499 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-20 20:56:17.686   696  1749 I ImeTracker: system_server:e2e1b8b: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+12-20 20:56:17.686   696   957 W PackageConfigPersister: App-specific configuration not found for packageName: com.geonotify.attendance and userId: 0
+12-20 20:56:17.687   696   725 I ImeTracker: system_server:e2e1b8b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-20 20:56:17.690  8080  8080 D InsetsController: hide(ime())
+12-20 20:56:17.691  8080  8080 I ImeTracker: com.geonotify.attendance:8461aa0e: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-20 20:56:17.699  1302  5511 I FusedOrientationManager: Registering orientation client. [CONTEXT service_id=6 ]
+12-20 20:56:17.705   696   957 I wm_stop_activity: [0,211463198,com.google.android.apps.nexuslauncher/.NexusLauncherActivity]
+12-20 20:56:17.706  1143  1143 D BaseActivity: Launcher flags updated: [] -[state_started]
+12-20 20:56:17.706  1143  1143 D BaseDepthController: setSurface:
+12-20 20:56:17.706  1143  1143 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-20 20:56:17.706  1143  1143 D BaseDepthController: 	mBaseSurface: null
+12-20 20:56:17.706  1143  1143 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+12-20 20:56:17.706  1143  1143 D LauncherStateManager: StateManager.goToState: fromState: Normal, toState: Normal, partial trace:
+12-20 20:56:17.706  1143  1143 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:26)
+12-20 20:56:17.706  1143  1143 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:35)
+12-20 20:56:17.706  1143  1143 D LauncherStateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:31)
+12-20 20:56:17.706  1143  1143 D LauncherStateManager: StateManager.onRepeatStateSetAborted: state: Normal
+12-20 20:56:17.706  1143  1143 D KeyboardStateManager: hideKeyboard
+12-20 20:56:17.706  1143  1143 D KeyboardStateManager: isImeShown: false
+12-20 20:56:17.707  1143  1143 D StatsLog: LAUNCHER_ONSTOP
+12-20 20:56:17.707  1143  6635 D GmsPlayProvider: Initiating graceful shutdown of binder channel.
+12-20 20:56:17.707  1143  6635 D GmsPlayProvider: Binder channel was terminated gracefully.
+12-20 20:56:17.707  1143  1143 I wm_on_stop_called: [211463198,com.google.android.apps.nexuslauncher.NexusLauncherActivity,STOP_ACTIVITY_ITEM,1]
+12-20 20:56:17.707  1143  1143 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-20 20:56:17.744   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.744   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.783  8080  8101 D nativeloader: Load /data/app/~~f3moYMgm3MpEHxj0nKI5Nw==/com.geonotify.attendance-kcoqBHgC5shtIKnBwBSNwg==/base.apk!/lib/arm64-v8a/libgojni.so using class loader ns clns-9 (caller=/data/app/~~f3moYMgm3MpEHxj0nKI5Nw==/com.geonotify.attendance-kcoqBHgC5shtIKnBwBSNwg==/base.apk): ok
+12-20 20:56:17.844   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.844   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.860  8080  8117 E berberis: Undefined instruction 0xd5380000 at 0x00007910da799170
+--------- beginning of crash
+12-20 20:56:17.860  8080  8117 F libc    : Fatal signal 4 (SIGILL), code -1 (SI_QUEUE) in tid 8117 (pool-5-thread-1), pid 8080 (tify.attendance)
+12-20 20:56:17.884  8121  8121 E crash_dump64: failed to read the guest state data for thread 8080: Success
+12-20 20:56:17.928  1302  1792 I FontLog : (REDACTED) Received query %s, URI %s
+12-20 20:56:17.928  1302  1792 I FontLog : (REDACTED) Query [%s] resolved to %s
+12-20 20:56:17.929  1302  1792 I FontLog : (REDACTED) Fetch %s end status %s
+12-20 20:56:17.932  1302  1792 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-20 20:56:17.934  8121  8121 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdTombstoneProto
+12-20 20:56:17.934   385   385 I tombstoned: received crash request for pid 8117
+12-20 20:56:17.935   978  1047 I jank_cuj_events_end_request: [39,1797780377935241000,2831749187422,2831749187567]
+12-20 20:56:17.935  8121  8121 I crash_dump64: performing dump of process 8080 (target tid = 8117)
+12-20 20:56:17.938  1302  1792 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-20 20:56:17.942   978  1083 I viewroot_draw_event: [VRI[attendance]18ee9c1,Not drawing due to not visible. Reason=View.GONE]
+12-20 20:56:17.942   978  1083 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): null
+12-20 20:56:17.942   696  2258 D CoreBackPreview: Window{5d2448b u0 Splash Screen com.geonotify.attendance EXITING}: Setting back callback null
+12-20 20:56:17.944   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:17.944   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.041  8121  8121 I DEBUG   : No guest state registers information for tid 8080
+12-20 20:56:18.042  8121  8121 I DEBUG   : No guest state registers information for tid 8083
+12-20 20:56:18.044  8121  8121 I DEBUG   : No guest state registers information for tid 8084
+12-20 20:56:18.044  8121  8121 I DEBUG   : No guest state registers information for tid 8085
+12-20 20:56:18.044   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.044   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.046  8121  8121 I DEBUG   : No guest state registers information for tid 8086
+12-20 20:56:18.051  8121  8121 I DEBUG   : No guest state registers information for tid 8087
+12-20 20:56:18.052  8121  8121 I DEBUG   : No guest state registers information for tid 8088
+12-20 20:56:18.052  8121  8121 I DEBUG   : No guest state registers information for tid 8089
+12-20 20:56:18.053  8121  8121 I DEBUG   : No guest state registers information for tid 8090
+12-20 20:56:18.055  8121  8121 I DEBUG   : No guest state registers information for tid 8091
+12-20 20:56:18.055  8121  8121 I DEBUG   : No guest state registers information for tid 8092
+12-20 20:56:18.055  8121  8121 I DEBUG   : No guest state registers information for tid 8093
+12-20 20:56:18.056  8121  8121 I DEBUG   : No guest state registers information for tid 8095
+12-20 20:56:18.056  8121  8121 I DEBUG   : No guest state registers information for tid 8096
+12-20 20:56:18.056  8121  8121 I DEBUG   : No guest state registers information for tid 8097
+12-20 20:56:18.057   978   986 W System  : A resource failed to call release. 
+12-20 20:56:18.057   978   986 W System  : A resource failed to call release. 
+12-20 20:56:18.057   978   986 W System  : A resource failed to call release. 
+12-20 20:56:18.057   978   986 W System  : A resource failed to call release. 
+12-20 20:56:18.057   978   986 W System  : A resource failed to call release. 
+12-20 20:56:18.057   978   986 W System  : A resource failed to call release. 
+12-20 20:56:18.057   978   986 W System  : A resource failed to call release. 
+12-20 20:56:18.057   978   986 W System  : A resource failed to call release. 
+12-20 20:56:18.057   978   986 W System  : A resource failed to call release. 
+12-20 20:56:18.057   978   986 W System  : A resource failed to call release. 
+12-20 20:56:18.057   978   986 W System  : A resource failed to call release. 
+12-20 20:56:18.068  8121  8121 I DEBUG   : No guest state registers information for tid 8098
+12-20 20:56:18.071  8121  8121 I DEBUG   : No guest state registers information for tid 8099
+12-20 20:56:18.079  8121  8121 I DEBUG   : No guest state registers information for tid 8102
+12-20 20:56:18.079  8121  8121 I DEBUG   : No guest state registers information for tid 8103
+12-20 20:56:18.081  8121  8121 I DEBUG   : No guest state registers information for tid 8104
+12-20 20:56:18.081  8121  8121 I DEBUG   : No guest state registers information for tid 8105
+12-20 20:56:18.081  8121  8121 I DEBUG   : No guest state registers information for tid 8112
+12-20 20:56:18.082  8121  8121 I DEBUG   : No guest state registers information for tid 8114
+12-20 20:56:18.082  8121  8121 I DEBUG   : No guest state registers information for tid 8115
+12-20 20:56:18.082  8121  8121 I DEBUG   : No guest state registers information for tid 8116
+12-20 20:56:18.082  8121  8121 I DEBUG   : No guest state registers information for tid 8120
+12-20 20:56:18.145   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.188  8121  8121 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-20 20:56:18.188  8121  8121 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.051.A2/16418371:user/release-keys'
+12-20 20:56:18.188  8121  8121 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+12-20 20:56:18.188  8121  8121 F DEBUG   : Revision: '0'
+12-20 20:56:18.188  8121  8121 F DEBUG   : ABI: 'x86_64'
+12-20 20:56:18.188  8121  8121 F DEBUG   : Guest architecture: 'arm64'
+12-20 20:56:18.188  8121  8121 F DEBUG   : Timestamp: 2026-12-20 20:56:17.968066784+0530
+12-20 20:56:18.188  8121  8121 F DEBUG   : Process uptime: 2s
+12-20 20:56:18.188  8121  8121 F DEBUG   : Executable: /system/bin/app_process64
+12-20 20:56:18.188  8121  8121 F DEBUG   : Cmdline: com.geonotify.attendance
+12-20 20:56:18.188  8121  8121 F DEBUG   : pid: 8080, ppid: 475, tid: 8117, name: pool-5-thread-1  >>> com.geonotify.attendance <<<
+12-20 20:56:18.188  8121  8121 F DEBUG   : uid: 10239
+12-20 20:56:18.188  8121  8121 F DEBUG   : signal 4 (SIGILL), code -1 (SI_QUEUE), fault addr --------
+12-20 20:56:18.188  8121  8121 F DEBUG   :     rax 0000000000000000  rbx 0000000000000000  rcx 0000791442125185  rdx 0000000000000004
+12-20 20:56:18.188  8121  8121 F DEBUG   :     r8  00007910d9d11b70  r9  00007910d9d11b70  r10 00007910d9d11b60  r11 0000000000000203
+12-20 20:56:18.188  8121  8121 F DEBUG   :     r12 0000000000001f90  r13 0000000000001fb5  r14 0000000000000004  r15 00007910d9d11b60
+12-20 20:56:18.188  8121  8121 F DEBUG   :     rdi 0000000000001f90  rsi 0000000000001fb5
+12-20 20:56:18.188  8121  8121 F DEBUG   :     rbp 00007910d9d11c10  rsp 00007910d9d11b60  rip 0000791442125185  err 0000000000000004
+12-20 20:56:18.188  8121  8121 F DEBUG   : 3 total frames
+12-20 20:56:18.188  8121  8121 F DEBUG   : backtrace:
+12-20 20:56:18.188  8121  8121 F DEBUG   :       #00 pc 00000000000cb185  /apex/com.android.runtime/lib64/bionic/libc.so (raise+165) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-20 20:56:18.188  8121  8121 F DEBUG   :       #01 pc 0000000000796a0d  /system/lib64/libndk_translation.so (berberis::(anonymous namespace)::UndefinedInsnThunk(unsigned long)+13) (BuildId: 125abe4474cee6c228658bad2f793726)
+12-20 20:56:18.188  8121  8121 F DEBUG   :       #02 pc 00000000002f32ef  /memfd:exec (deleted)
+12-20 20:56:18.188  8121  8121 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+12-20 20:56:18.188  8121  8121 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+12-20 20:56:18.206  8121  8121 F DEBUG   :     x0  0000000000000001  x1  000000000000696f  x2  000000000000696f  x3  0000000000000000
+12-20 20:56:18.206  8121  8121 F DEBUG   :     x4  00007910db08cc20  x5  0000000000000001  x6  00000000000ae292  x7  0000000000000028
+12-20 20:56:18.206  8121  8121 F DEBUG   :     x8  00007914209c8fc0  x9  00003f9c96c2e000  x10 00003f9c96c2e000  x11 0000000000400000
+12-20 20:56:18.206  8121  8121 F DEBUG   :     x12 0000000000000000  x13 0000000000040000  x14 00007910db011780  x15 0000000000000003
+12-20 20:56:18.206  8121  8121 F DEBUG   :     x16 00007910d9d1a3a0  x17 00007910d9e159d0  x18 00007910d8c00000  x19 0000000000007f40
+12-20 20:56:18.206  8121  8121 F DEBUG   :     x20 00007910d8b00000  x21 0000000000007f38  x22 0000000000000000  x23 0000000000000000
+12-20 20:56:18.206  8121  8121 F DEBUG   :     x24 0000000000000000  x25 0000000000000000  x26 00007910d9e159d8  x27 00007910db0b5000
+12-20 20:56:18.206  8121  8121 F DEBUG   :     x28 00007910db08c000  x29 00007910d9e15ea8  lr  00007910da7990d8  sp  00007910d9e15eb0
+12-20 20:56:18.206  8121  8121 F DEBUG   :     pc  00007910da799170  pst 0000000000000000  esr 0000000000000000  vg  0000000000000000
+12-20 20:56:18.206  8121  8121 F DEBUG   :   
+12-20 20:56:18.206  8121  8121 F DEBUG   : 1 total frames
+12-20 20:56:18.206  8121  8121 F DEBUG   : backtrace:
+12-20 20:56:18.206  8121  8121 F DEBUG   :       #00 pc 0000000000002170  /data/app/~~f3moYMgm3MpEHxj0nKI5Nw==/com.geonotify.attendance-kcoqBHgC5shtIKnBwBSNwg==/base.apk (offset 0x12a9000)
+12-20 20:56:18.209  8080  8086 I tify.attendance: Compiler allocated 5239KB to compile void android.view.ViewRootImpl.performTraversals(long)
+12-20 20:56:18.209  8121  8121 F DEBUG   : 4 total frames
+12-20 20:56:18.209  8121  8121 F DEBUG   : backtrace:
+12-20 20:56:18.213   385   385 E tombstoned: Tombstone written to: tombstone_15
+12-20 20:56:18.213   696  8126 I am_crash: [696,0,com.geonotify.attendance,552091206,Native crash,Illegal instruction,unknown,0,0]
+12-20 20:56:18.214   696  8127 I DropBoxManagerService: add tag=data_app_native_crash isTagEnabled=true flags=0x2
+12-20 20:56:18.214   696  8126 W ActivityTaskManager:   Force finishing activity com.geonotify.attendance/.MainActivity
+12-20 20:56:18.214   696   805 I BootReceiver: Filtering tombstone file: tombstone_15.pb
+12-20 20:56:18.215   696  8126 W TransitionChain: Combining AR.finish-force-crash into #44(CLOSE|R|0x10) from finishTopCrash
+12-20 20:56:18.215   696  8126 I wm_finish_activity: [0,181536590,36,com.geonotify.attendance/.MainActivity,force-crash]
+12-20 20:56:18.215   696  8126 I wm_pause_activity: [0,181536590,com.geonotify.attendance/.MainActivity,userLeaving=false,finish]
+12-20 20:56:18.215   539  1252 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0x70938ba28880) with descriptor: '(not cached)'
+12-20 20:56:18.216   978  1027 V WindowManagerShell: Transition requested (#44): android.os.BinderProxy@a629033 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=36 effectiveUid=10239 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.geonotify.attendance/.MainActivity } baseActivity=ComponentInfo{com.geonotify.attendance/com.geonotify.attendance.MainActivity} topActivity=ComponentInfo{com.geonotify.attendance/com.geonotify.attendance.MainActivity} origActivity=null realActivity=ComponentInfo{com.geonotify.attendance/com.geonotify.attendance.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=2831087 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@5493cdb} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{e591ff0 com.geonotify.attendance.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2337) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 16, debugId = 44 }
+12-20 20:56:18.216   978  1027 W DisconnectHandler: No disconnect change found in the transition, not handling request.
+12-20 20:56:18.216   978  1027 V ShellDesktopMode: DesktopTasksController: skipping handleRequest reason=triggerTask's display doesn't support desktop mode
+12-20 20:56:18.217   696  8126 V WindowManager: Defer transition id=44 for TaskFragmentTransaction=android.os.Binder@e7c587f
+12-20 20:56:18.217  8080  8080 I wm_on_top_resumed_lost_called: [181536590,com.geonotify.attendance.MainActivity,topStateChangedWhenResumed]
+12-20 20:56:18.217   696  1749 V WindowManager: Continue transition id=44 for TaskFragmentTransaction=android.os.Binder@e7c587f
+12-20 20:56:18.218   696   723 I ActivityManager: Showing crash dialog for package com.geonotify.attendance u0
+12-20 20:56:18.219   696   805 I BootReceiver: Generated tombstone file: tombstone_15.pb6833807536948992698.pb.tmp
+12-20 20:56:18.219   696   805 I BootReceiver: Adding tombstone tombstone_15.pb6833807536948992698.pb.tmp to dropbox
+12-20 20:56:18.221   696   805 I DropBoxManagerService: add tag=SYSTEM_TOMBSTONE_PROTO_WITH_HEADERS isTagEnabled=true flags=0x4
+12-20 20:56:18.223   696   805 I BootReceiver: Adding text tombstone version of tombstone_15.pb6833807536948992698.pb.tmp to dropbox
+12-20 20:56:18.232   696   822 W InputDispatcher: channel 'e318d3f com.geonotify.attendance/com.geonotify.attendance.MainActivity' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-20 20:56:18.232   696   822 E InputDispatcher: channel 'e318d3f com.geonotify.attendance/com.geonotify.attendance.MainActivity' ~ Channel is unrecoverably broken and will be disposed!
+12-20 20:56:18.232   547   547 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-20 20:56:18.233   696   822 I WindowManager: WINDOW DIED Window{e318d3f u0 com.geonotify.attendance/com.geonotify.attendance.MainActivity}
+12-20 20:56:18.235   696   723 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Dialog$$ExternalSyntheticLambda2@78fefae
+12-20 20:56:18.235   696   723 D CoreBackPreview: Window{a64df98 u0 Application Error: com.geonotify.attendance}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.WindowOnBackInvokedDispatcher$OnBackInvokedCallbackWrapper@1e4414f, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-20 20:56:18.236   696   725 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-20 20:56:18.236   696   723 D WindowManager: setClientSurface Surface(name=VRI-Application Error: com.geonotify.attendance#591)/@0xc3010dc for a64df98 Application Error: com.geonotify.attendance
+12-20 20:56:18.237   696  1974 I ActivityManager: Process com.geonotify.attendance (pid 8080) has died: fg  TOP 
+12-20 20:56:18.237   696  1974 I am_proc_died: [0,8080,com.geonotify.attendance,0,2]
+12-20 20:56:18.237   696  1763 I ImeTracker: com.geonotify.attendance:f3e2844d: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false userId 0 displayId 0
+12-20 20:56:18.237   696  1763 I ImeTracker: com.geonotify.attendance:f3e2844d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-20 20:56:18.238   696  2261 I WindowManager: WIN DEATH: Window{e318d3f u0 com.geonotify.attendance/com.geonotify.attendance.MainActivity EXITING}
+12-20 20:56:18.239   696   733 I libprocessgroup: Removed cgroup /sys/fs/cgroup/apps/uid_10239/pid_8080
+12-20 20:56:18.239   696   723 I Surface : Creating surface for consumer unnamed-696-15 with slotExpansion=1 for 64 slots
+12-20 20:56:18.239   696   726 I input_focus: [Focus request a64df98 Application Error: com.geonotify.attendance,reason=UpdateInputWindows]
+12-20 20:56:18.239   696   723 I Surface : Creating surface for consumer VRI[attendance]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+12-20 20:56:18.239  1499  1499 W InputChannel-JNI: Channel already disposed.
+12-20 20:56:18.239   696   723 I viewroot_draw_event: [VRI[attendance]ef58ba,applyTransactionOnDraw applyImmediately]
+12-20 20:56:18.240   475   475 I Zygote  : Process 8080 exited due to signal 4 (Illegal instruction)
+12-20 20:56:18.240   696  1974 I am_uid_stopped: 10239
+12-20 20:56:18.240   696  1974 W TransitionChain: Combining appDied into #44(CLOSE|R|0x10) from finishTopCrash
+12-20 20:56:18.241   696  6754 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-20 20:56:18.243  1302  5511 I FusedOrientationManager: Unregistering orientation client. [CONTEXT service_id=6 ]
+12-20 20:56:18.236   696   696 I auditd  : type=1400 audit(0.0:88): avc:  denied  { read } for  comm="RenderThread" name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=404 scontext=u:r:system_server:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-20 20:56:18.236   696   696 W RenderThread: type=1400 audit(0.0:88): avc:  denied  { read } for  name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=404 scontext=u:r:system_server:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-20 20:56:18.245   696  1974 I wm_set_resumed_activity: [0,com.google.android.apps.nexuslauncher/.NexusLauncherActivity,resumeTopActivity - onActivityStateChanged]
+12-20 20:56:18.245   696  1974 I wm_resume_activity: [0,211463198,2,com.google.android.apps.nexuslauncher/.NexusLauncherActivity]
+12-20 20:56:18.247   696   725 W ActivityManager: setHasOverlayUi called on unknown pid: 8080
+12-20 20:56:18.247  1143  1143 D ViewRootImpl: Skipping stats log for color mode
+12-20 20:56:18.247  1143  1143 I wm_on_restart_called: [211463198,com.google.android.apps.nexuslauncher.NexusLauncherActivity,performRestart,0]
+12-20 20:56:18.247  1143  1143 D BaseActivity: Launcher flags updated: [state_started] +[state_started]
+12-20 20:56:18.247  1143  1143 I wm_on_start_called: [211463198,com.google.android.apps.nexuslauncher.NexusLauncherActivity,handleStartActivity,0]
+12-20 20:56:18.248  1143  1143 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_user_active] +[state_resumed|state_user_active]
+12-20 20:56:18.248  1143  1143 I wm_on_resume_called: [211463198,com.google.android.apps.nexuslauncher.NexusLauncherActivity,RESUME_ACTIVITY,1]
+12-20 20:56:18.248  1143  1143 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_user_active] +[state_deferred_resumed]
+12-20 20:56:18.248  1143  1143 D StatsLog: LAUNCHER_ONRESUME
+12-20 20:56:18.248   978  1027 V RecentTasksController: Notify recent tasks changed
+12-20 20:56:18.248   978  1027 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=true, height=495
+12-20 20:56:18.249  1620  1865 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-20 20:56:18.249  1620  1865 I AiAiEcho: EchoTargets: 
+12-20 20:56:18.249  1620  1865 I AiAiEcho: Filtered by AiAi flag check: 
+12-20 20:56:18.249  1620  1865 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-20 20:56:18.250  1620  1865 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-20 20:56:18.250  1620  1865 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-20 20:56:18.251  1143  1212 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-20 20:56:18.251  1143  1143 D SmartspaceInteractor: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=6}
+12-20 20:56:18.251   696   722 W AppOps  : Operation not started: uid=10239 pkg=com.geonotify.attendance(null) op=GPS
+12-20 20:56:18.253   696  6754 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-20 20:56:18.253   696  6754 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-20 20:56:18.253  1143  1143 I Surface : Creating surface for consumer unnamed-1143-30 with slotExpansion=1 for 64 slots
+12-20 20:56:18.253  1143  1143 I Surface : Creating surface for consumer VRI[NexusLauncherActivity]#20(BLAST Consumer)20 with slotExpansion=1 for 64 slots
+12-20 20:56:18.254   696  1974 D WindowManager: setClientSurface Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x8d44512 for beb4831 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity
+12-20 20:56:18.254  1143  1143 I viewroot_draw_event: [VRI[NexusLauncherActivity]3e222f2,applyTransactionOnDraw applyImmediately]
+12-20 20:56:18.254  1143  1143 I viewroot_draw_event: [VRI[NexusLauncherActivity]3e222f2,Start draw after previous draw not visible]
+12-20 20:56:18.254  1143  1143 D BaseDepthController: setSurface:
+12-20 20:56:18.254  1143  1143 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-20 20:56:18.254  1143  1143 D BaseDepthController: 	mBaseSurface: Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f
+12-20 20:56:18.254  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.254   696   722 W AlarmManager: Unrecognized alarm listener com.android.server.location.gnss.GnssLocationProvider$$ExternalSyntheticLambda14@94031bc
+12-20 20:56:18.254   696   722 W AlarmManager: Unrecognized alarm listener com.android.server.location.gnss.GnssLocationProvider$$ExternalSyntheticLambda13@2e4a545
+12-20 20:56:18.255  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... .......D 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... .......D 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.269  1143  1143 I viewroot_draw_event: [VRI[NexusLauncherActivity]3e222f2,reportDrawFinished seqId=2]
+12-20 20:56:18.269  1143  1143 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 20:56:18.271   978  1258 D WallpaperService: onVisibilityChanged(true): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@6d3b4af
+12-20 20:56:18.273   696   726 I wm_wallpaper_surface: [0,1,Window{beb4831 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}]
+12-20 20:56:18.277   978  1977 V WindowManagerShell: onTransitionReady(transaction=2989297242378)
+12-20 20:56:18.277   978  1027 V WindowManagerShell: onTransitionReady (#44) android.os.BinderProxy@a629033: {id=44 t=CLOSE f=0x10 trk=0 r=[0@Point(0, 0)] c=[
+12-20 20:56:18.277   978  1027 V WindowManagerShell:         {m=CLOSE f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=36#572)/@0x74de969 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-20 20:56:18.277   978  1027 V WindowManagerShell:         {m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#35)/@0x9808fee sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-20 20:56:18.277   978  1027 V WindowManagerShell:         {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{962fa38}#45)/@0x7abfc8f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}
+12-20 20:56:18.277   978  1027 V WindowManagerShell:     ]}
+12-20 20:56:18.278   978  1027 V WindowManagerShell: Playing animation for (#44) android.os.BinderProxy@a629033@0
+12-20 20:56:18.278   978  1027 D ShellSplitScreen: startAnimation: transition=44 isSplitActive=false
+12-20 20:56:18.278   978  1027 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-20 20:56:18.278   978  1027 V ShellDesktopMode: DesktopMixedTransitionHandler: No pending desktop transition
+12-20 20:56:18.278   978  1027 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=44 t=CLOSE f=0x10 trk=0 r=[0@Point(0, 0)] c=[{m=CLOSE f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=36#572)/@0x74de969 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#35)/@0x9808fee sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{962fa38}#45)/@0x7abfc8f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}]}
+12-20 20:56:18.279   978  1027 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@be5b350 windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@d4fe949, appThread = android.app.IApplicationThread$Stub$Proxy@b90c24e, debugName = overlayBackTransition, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@be5b350 windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-20 20:56:18.279   978  1027 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@e2aaf6f, appThread = android.app.IApplicationThread$Stub$Proxy@87ab47c, debugName = LauncherToDream, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-20 20:56:18.279   978  1027 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@324d105, appThread = android.app.IApplicationThread$Stub$Proxy@d3ab55a, debugName = QuickstepDisplayMove, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} }}
+12-20 20:56:18.279   978  1027 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2dcd38b, appThread = android.app.IApplicationThread$Stub$Proxy@8fc9c68, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-20 20:56:18.279   978  1027 D RemoteTransitionHandler: Found filterPair{{types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2dcd38b, appThread = android.app.IApplicationThread$Stub$Proxy@8fc9c68, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-20 20:56:18.279   978  1027 V WindowManagerShell:  Delegate animation for (#44) to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2dcd38b, appThread = android.app.IApplicationThread$Stub$Proxy@8fc9c68, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }
+12-20 20:56:18.282  1143  1143 D LauncherStateManager: StateManager.createAtomicAnimation: fromState: Normal, toState: Normal, partial trace:
+12-20 20:56:18.282  1143  1143 D LauncherStateManager: 	at com.android.quickstep.util.ScalingWorkspaceRevealAnim.<init>(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:60)
+12-20 20:56:18.282  1143  1143 D LauncherStateManager: 	at com.android.launcher3.QuickstepTransitionManager.createWallpaperOpenAnimations(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:600)
+12-20 20:56:18.282  1143  1143 D LauncherStateManager: 	at com.android.launcher3.QuickstepTransitionManager$WallpaperOpenLauncherAnimationRunner.onAnimationStart(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:135)
+12-20 20:56:18.282  1143  1143 D AllAppsTransitionController: shouldProtectHeader: false skipScrim: true state: Normal stateManager.getState(): Normal
+12-20 20:56:18.282  1143  1143 D KeyboardInsetsHandler: removePendingImeController: pendingImeController=null
+12-20 20:56:18.282  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.283  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ......ID 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.283  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.283  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ......ID 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.283  1143  1143 D LauncherStateManager: StateManager.cancelAnimation: animation ongoing: false, partial trace:
+12-20 20:56:18.283  1143  1143 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.setCurrentAnimation(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:59)
+12-20 20:56:18.283  1143  1143 D LauncherStateManager: 	at com.android.launcher3.QuickstepTransitionManager.createWallpaperOpenAnimations(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:712)
+12-20 20:56:18.283  1143  1143 D LauncherStateManager: 	at com.android.launcher3.QuickstepTransitionManager$WallpaperOpenLauncherAnimationRunner.onAnimationStart(go/retraceme 9bf9d747b28c192bd799fb0161a08498ac2b938f666e7966c0095b4da2c9b843:135)
+12-20 20:56:18.283  1143  1143 D b/311077782: LauncherAnimationRunner.setAnimation
+12-20 20:56:18.283  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.283  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ......ID 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ......ID 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.283  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.283  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ......ID 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ......ID 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.284  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.284  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ......ID 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ......ID 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.284  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.284  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ......ID 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ......ID 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.284  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.284  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ......ID 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ......ID 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.285  1143  1143 D SsBaseTemplateCard: Passed-in item info is null
+12-20 20:56:18.285  1143  1143 D SsBaseTemplateCard: Passed-in item info is null
+12-20 20:56:18.285  1143  1143 D SsBaseTemplateCard: Passed-in item info is null
+12-20 20:56:18.285  1143  1143 D SsBaseTemplateCard: Passed-in item info is null
+12-20 20:56:18.285  1143  1143 I SsBaseTemplateCard: Secondary card pane is null
+12-20 20:56:18.288   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.288  1143  1196 I jank_cuj_events_begin_request: [9,1797780378287280000,2832101227462,2832101228075,]
+12-20 20:56:18.293   696   722 V WindowManager: Sent Transition (#44) createdAt=12-20 20:56:18.214 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=36 effectiveUid=10239 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.geonotify.attendance/.MainActivity } baseActivity=ComponentInfo{com.geonotify.attendance/com.geonotify.attendance.MainActivity} topActivity=ComponentInfo{com.geonotify.attendance/com.geonotify.attendance.MainActivity} origActivity=null realActivity=ComponentInfo{com.geonotify.attendance/com.geonotify.attendance.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=2831087 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{892f0d6 Task{dfb106f #36 type=standard A=10239:com.geonotify.attendance}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{775ef57 com.geonotify.attendance.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2337) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 16, debugId = 44 }
+12-20 20:56:18.293   696   722 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-20 20:56:18.293   696   722 V WindowManager:     info={id=44 t=CLOSE f=0x10 trk=0 r=[0@Point(0, 0)] c=[
+12-20 20:56:18.293   696   722 V WindowManager:         {WCT{RemoteToken{892f0d6 Task{dfb106f #36 type=standard A=10239:com.geonotify.attendance}}} m=CLOSE f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=36#572)/@0x9344c98 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-20 20:56:18.293   696   722 V WindowManager:         {WCT{RemoteToken{795ffc8 Task{16be115 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#35)/@0x657dd29 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-20 20:56:18.293   696   722 V WindowManager:         {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{962fa38}#45)/@0x5c78ab0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}
+12-20 20:56:18.293   696   722 V WindowManager:     ]}
+12-20 20:56:18.293   696  1617 W ActivityTaskManager: setRunningRemoteTransition: no process for null
+12-20 20:56:18.293   978  1027 V WindowManagerShell:  animated by com.android.wm.shell.transition.RemoteTransitionHandler@d7974ee
+12-20 20:56:18.301  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.302  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... .......D 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.318  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.318  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.329   696   805 I BootReceiver: Copying /data/tombstones/tombstone_15.pb6833807536948992698.pb.tmp8933484500118579249.pb.txt.tmp to DropBox (SYSTEM_TOMBSTONE)
+12-20 20:56:18.330   696   805 I DropBoxManagerService: add tag=SYSTEM_TOMBSTONE isTagEnabled=true flags=0x6
+12-20 20:56:18.331   696   723 I viewroot_draw_event: [VRI[attendance]ef58ba,reportDrawFinished seqId=2]
+12-20 20:56:18.331   696  8126 I sysui_multi_action: [757,316,758,4,759,1]
+12-20 20:56:18.331   696   723 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): null
+12-20 20:56:18.333   696   805 I dropbox_file_copy: [/data/tombstones/tombstone_15.pb6833807536948992698.pb.tmp8933484500118579249.pb.txt.tmp,65536,SYSTEM_TOMBSTONE]
+12-20 20:56:18.333   696  8126 W ActivityManager: Ignoring remove of inactive process: ProcessRecord{a4bd181 0:com.geonotify.attendance/u0a239}
+12-20 20:56:18.333   696   723 D CoreBackPreview: Window{a64df98 u0 Application Error: com.geonotify.attendance}: Setting back callback null
+12-20 20:56:18.335  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.336   696   805 I commit_sys_config_file: [log-files,2]
+12-20 20:56:18.336   502   502 I RanchuHwc: logCompositionFallbackIfChanged: layer 101 CompositionType fallback from 2 to 1
+12-20 20:56:18.336   502   502 I RanchuHwc: logCompositionFallbackIfChanged: layer 102 CompositionType fallback from 2 to 1
+12-20 20:56:18.336  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.336   696   726 I wm_dim_created: [Display 0 name="Built-in Screen",598]
+12-20 20:56:18.336   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.336   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.336   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.336   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.336   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.338   696   726 I wm_dim_cancel_anim: [598,new target values]
+12-20 20:56:18.338   696   726 I wm_dim_animate: [598,0.600000,0.000000]
+12-20 20:56:18.342   696   726 I input_focus: [Focus request beb4831 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=UpdateInputWindows]
+12-20 20:56:18.345   696   877 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-20 20:56:18.346   696   877 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-20 20:56:18.346   696   877 D InetDiagMessage: Destroyed live tcp sockets for uids={10239} in 2ms
+12-20 20:56:18.347   696   877 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-20 20:56:18.348   696   877 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-20 20:56:18.348   696   877 D InetDiagMessage: Destroyed live tcp sockets for uids={20239} in 2ms
+12-20 20:56:18.352  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.352   696   726 I wm_dim_exit: [598,-,1,0]
+12-20 20:56:18.352   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.353  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.353   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.353   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.353   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.353   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.355   696   726 I wm_dim_cancel_anim: [598,new target values]
+12-20 20:56:18.355   696   726 I wm_dim_animate: [598,0.000000,0.000000]
+12-20 20:56:18.368  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.369  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.369   502   502 I RanchuHwc: logCompositionFallbackIfChanged: layer 103 CompositionType fallback from 2 to 1
+12-20 20:56:18.370   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.370   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.370   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.370   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.370   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.370   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.372   696   822 I input_focus: [Focus entering beb4831 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=setFocusedWindow]
+12-20 20:56:18.373  1143  1143 I input_focus: ViewRootImpl focus=true for com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity
+12-20 20:56:18.373  1143  1143 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] +[state_window_focused]
+12-20 20:56:18.375   696   832 I ImeTracker: com.google.android.apps.nexuslauncher:8a3a024e: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-20 20:56:18.375  1143  1143 D InsetsController: hide(ime())
+12-20 20:56:18.375  1143  1143 I ImeTracker: com.google.android.apps.nexuslauncher:8a3a024e: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-20 20:56:18.376   696   832 W InputChannel-JNI: Channel already disposed.
+12-20 20:56:18.376  1499  1499 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2259 
+12-20 20:56:18.377  1499  1499 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 0, locked = false
+12-20 20:56:18.378   696  1033 I ImeTracker: system_server:e312f48a: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+12-20 20:56:18.378  1499  1499 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-20 20:56:18.378  1499  1499 I AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():322 Update input view padding, isNavbarOverInputWindow=true, bottom inset=126
+12-20 20:56:18.379   696   725 I ImeTracker: system_server:e312f48a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-20 20:56:18.379  1499  1499 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-20 20:56:18.380   696  1033 W PackageConfigPersister: App-specific configuration not found for packageName: com.google.android.apps.nexuslauncher and userId: 0
+12-20 20:56:18.386   502   502 I RanchuHwc: logCompositionFallbackIfChanged: layer 104 CompositionType fallback from 3 to 1
+12-20 20:56:18.387   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.387   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.387   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.387   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.387   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.387   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.402  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.402  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... .......D 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.403   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.403   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.403   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.403   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.403   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.403   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.419  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.419  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... .......D 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.419   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.420   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.420   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.420   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.420   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.420   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.436  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.436   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.436  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.436   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.437   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.437   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.437   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.437   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.446   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.446   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.452  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.453  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.453   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.453   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.453   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.454   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.454   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.454   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.469  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.469  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.470   696   726 I wm_dim_finish_anim: 598
+12-20 20:56:18.470   696   726 I wm_dim_cancel_anim: [598,ready to remove]
+12-20 20:56:18.470   696   726 I wm_dim_removed: 598
+12-20 20:56:18.485  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.486  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.515  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.515  1143  1143 D BaseDepthController: setEarlyWakeup: true
+12-20 20:56:18.516  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.535  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.535  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.546   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.546   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.552  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.552  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.569  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.569  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.587  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.587  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.610  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.611  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.619  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.619  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.635  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.635  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.646   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.647   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.652  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.652  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.668  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.669  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.685  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.685  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.702  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.702  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.715   696   725 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{181536590 u0 com.geonotify.attendance/.MainActivity t36 f} isExiting}
+12-20 20:56:18.716  1143  1143 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] +[]
+12-20 20:56:18.716  1143  1143 I wm_on_top_resumed_gained_called: [211463198,com.google.android.apps.nexuslauncher.NexusLauncherActivity,topStateChangedWhenResumed]
+12-20 20:56:18.719  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.720  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.735  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.735  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.747   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.747   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.752  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.753  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.759  1302  1302 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.semanticlocationhistory.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+12-20 20:56:18.759  1302  1302 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.semanticlocationhistory.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+12-20 20:56:18.765  1302  8137 I DropBoxUtil: (REDACTED) Reading dropbox entry with tag %s and timestamp %d
+12-20 20:56:18.768  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.769  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.785  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.786  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.802  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.802  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.819  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.819  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.835  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.836  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.847   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.847   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.852  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.852  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.869  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.869  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.886  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.886  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.902  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.902  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.935  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.935  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.948   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.948   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:18.952  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.953  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:18.987  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:18.987  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:19.019  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:19.019  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:19.032  1620  1923 I AiAiTranslate: C2T - not in a conversation
+12-20 20:56:19.033  1499  7301 D androidtc: Initializing SystemTextClassifier, type = System
+12-20 20:56:19.037   978   978 I ClipboardListener: Clipboard overlay suppressed.
+12-20 20:56:19.048   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.048   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.059  1620  1962 I AiAiTextClassifier: GenerateLinks did not find valid links, returning empty result
+12-20 20:56:19.068  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:19.068  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:19.136  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:19.137  1143  1143 D BaseDepthController: setEarlyWakeup: false
+12-20 20:56:19.137  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ........ 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ........ 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:19.148   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.148   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.249   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.249   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.302  1143  1143 D ScalingWorkspaceRevealAnim: onAnimationEnd, workspace and hotseat are visible
+12-20 20:56:19.302  1143  1143 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#592)/@0x5ff8a4f applyImmediately: false
+12-20 20:56:19.302  1143  1143 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{a659531 V.ED..... ......ID 0,0-1080,2400 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{59ba416 V.ED..... ......ID 0,1905-1080,2400 #7f0a01f6 app:id/hotseat}]
+12-20 20:56:19.302  1143  1196 I jank_cuj_events_end_request: [9,1797780379302525000,2833116472279,2833116472859]
+12-20 20:56:19.303   978  1129 V WindowManagerShell: Received remote transition finished callback for (#44)
+12-20 20:56:19.303   978  1027 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#44) android.os.BinderProxy@a629033@0
+12-20 20:56:19.306   696   722 V WindowManager: Finish Transition (#44): created at 12-20 20:56:18.214 collect-started=0.032ms request-sent=0.16ms started=2.984ms ready=31.347ms sent=60.264ms commit=10.413ms finished=1091.067ms
+12-20 20:56:19.309   696  1033 E libbinder.IPCThreadState: Binder transaction failure. id: 568511, cmd: BR_DEAD_REPLY (29189), error: -22 (Invalid argument)
+12-20 20:56:19.309   696  1033 W ActivityManager: pid 696 system sent binder code 7 with flags 1 and got error -32
+12-20 20:56:19.310   696  1033 W WindowManager: Exception thrown during dispatchAppVisibility Window{e318d3f u0 com.geonotify.attendance/com.geonotify.attendance.MainActivity EXITING}
+12-20 20:56:19.310   696  1033 W WindowManager: android.os.DeadObjectException
+12-20 20:56:19.310   696  1033 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-20 20:56:19.310   696  1033 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:626)
+12-20 20:56:19.310   696  1033 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:602)
+12-20 20:56:19.310   696  1033 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3388)
+12-20 20:56:19.310   696  1033 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1245)
+12-20 20:56:19.310   696  1033 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:392)
+12-20 20:56:19.310   696  1033 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5654)
+12-20 20:56:19.310   696  1033 W WindowManager: 	at com.android.server.wm.Transition.finishTransition(Transition.java:1629)
+12-20 20:56:19.310   696  1033 W WindowManager: 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:1220)
+12-20 20:56:19.310   696  1033 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:533)
+12-20 20:56:19.310   696  1033 W WindowManager: 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:265)
+12-20 20:56:19.310   696  1033 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:239)
+12-20 20:56:19.310   696  1033 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1369)
+12-20 20:56:19.310   696  1033 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1323)
+12-20 20:56:19.310   696  1033 W Process : Unable to open /proc/8080/status
+12-20 20:56:19.314   696  1033 I wm_task_removed: [36,36,0,removeChild, last child = ActivityRecord{181536590 u0 com.geonotify.attendance/.MainActivity t-1 f}} in Task{dfb106f #36 type=standard A=10239:com.geonotify.attendance}]
+12-20 20:56:19.316   978  1027 V WindowManagerShell: Track 0 became idle
+12-20 20:56:19.317   978  1027 V WindowManagerShell: All active transition animations finished
+12-20 20:56:19.320   696   954 I Surface : Creating surface for consumer unnamed-696-16 with slotExpansion=1 for 64 slots
+12-20 20:56:19.320   696   954 I Surface : Creating surface for consumer ImageReader-864x1920f1m1-696-15 with slotExpansion=1 for 64 slots
+12-20 20:56:19.320   696   954 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-20 20:56:19.321   978  1027 V ShellTaskOrganizer: Task vanished taskId=36
+12-20 20:56:19.322   978  1027 V ShellTaskOrganizer: Fullscreen Task Vanished: #36
+12-20 20:56:19.322   978  1027 V ShellDesktopMode: Task Vanished: #36 closed=true
+12-20 20:56:19.322   978  1027 D ShellPackageUpdate: PackageUpdateController: Removing handlePackageUpdate for task: 36
+12-20 20:56:19.322   696  1974 E WindowOrganizerController: Attempting to externally change a non-organized container: Task{dfb106f #36 type=standard A=10239:com.geonotify.attendance}={handlePackageUpdate:false,} playercount=2 taskorg=android.window.ITaskOrganizer$Stub$Proxy@266b54d
+12-20 20:56:19.323   978  1027 V RecentTasksController: Notify recent tasks changed
+12-20 20:56:19.324   978  1027 D ShellDesktopMode: AppToWebRepository: Task 36 is vanishing. Removing task data from repository
+12-20 20:56:19.324   978  1027 V AppCompat: SingleSurfaceLetterboxController: []
+12-20 20:56:19.324   978  1027 V AppCompat: MultiSurfaceLetterboxController: []
+12-20 20:56:19.324   978  1027 V AppCompat: LetterboxInputController: []
+12-20 20:56:19.324   978  1027 V AppCompat: RoundedCornersLetterboxController: {}
+12-20 20:56:19.332  1143  1143 D RecentsView: onTaskRemoved: 36, not handling task stack changes
+12-20 20:56:19.332  1143  1143 D RecentsView: onTaskRemoved: 36, not handling task stack changes
+12-20 20:56:19.332  1143  1143 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-20 20:56:19.352   539   539 E BpTransactionCompletedListener: Failed to transact (-32)
+12-20 20:56:19.353   696   954 E ConsumerBase: [ImageReader-864x1920f1m1-696-15] abandonLocked: ConsumerBase is abandoned!
+12-20 20:56:19.360   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.361   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.461   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.461   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.530   696   871 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-20 20:56:19.561   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.561   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.662   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.662   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.763   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:19.763   539   582 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-20 20:56:20.814   696  1694 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-20 20:56:22.538   696   871 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-20 20:56:22.580   547   547 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-b' 'all' '-v' 'threadtime''

@@ -165,10 +165,11 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
     }
     private fun settingsHome() {
         val cfg=Store.config(this)
-        val office=panel("Workplace locations")
-        add(office,text(cfg.name,20f,ink,true)); add(office,text(cfg.address,14f,muted)); add(office,text("${cfg.radius.toInt()} m geofence",13f,muted))
-        button(office,"Office settings") { show("Office configuration") }
-        button(office,"Additional locations") { show("Workplace locations") }
+        val office=panel("Location Points")
+        val active=Store.activePoint(this)
+        add(office,text(active?.name ?: "No location point selected",20f,ink,true)); add(office,text("${active?.radius?.toInt() ?: 0} m geofence · One active point",13f,muted))
+        button(office,"Primary point settings") { show("Office configuration") }
+        button(office,"Manage location points") { show("Location Points") }
         val general=group("General")
         settingRow(general,"Office configuration",R.drawable.ic_office) { show("Office configuration") }
         settingRow(general,"Attendance schedule",R.drawable.ic_history) { show("Attendance schedule") }
@@ -186,7 +187,7 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         val about=group("About")
         settingRow(about,"Privacy and data",R.drawable.ic_shield) { show("Privacy and data") }
         settingRow(about,"About GeoNotify",R.drawable.ic_info) { show("About GeoNotify") }
-        add(body,text("GeoNotify · Version 4.6.0",12f,muted).apply { gravity=android.view.Gravity.CENTER })
+        add(body,text("GeoNotify · Location Points update",12f,muted).apply { gravity=android.view.Gravity.CENTER })
     }
     private val livePages = setOf("Home", "Today's Attendance")
     private var page="Home"
@@ -242,16 +243,16 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
                 attendanceDashboard()
             }
             "Settings" -> settingsHome()
-            "Workplace locations" -> workplaceLocations()
+            "Location Points" -> workplaceLocations()
             "Notifications" -> { val p=group("Attendance notifications"); settingRow(p,"Notification settings",R.drawable.ic_bell) { startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,packageName)) }; if(Build.VERSION.SDK_INT>=33) button(p,"Allow notifications") { requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS),12) } }
             "Privacy and data" -> { val p=panel("Local data"); add(p,text("Office settings and attendance records are stored on this device. GPS is used for office presence and attendance validation. Map tiles and address lookup may use network services. WhatsApp sends through an embedded unofficial linked-device client.",15f,ink)); add(p,text("You can revoke location permissions in Android settings.",14f,muted)) }
-            "About GeoNotify" -> { val p=panel("GeoNotify 4.6.0"); add(p,text("Location-based attendance · Native Android",15f)); add(p,text("WhatsApp automation is best effort and does not guarantee delivery.",14f,muted)) }
+            "About GeoNotify" -> { val p=panel("GeoNotify 5.1.0"); add(p,text("Location-based attendance · Native Android",15f)); add(p,text("WhatsApp automation is best effort and does not guarantee delivery.",14f,muted)) }
             "Monitoring settings" -> {
         val monitor = panel("Monitoring")
         status=text("Loading…",15f); add(monitor,status)
         monitorSwitch=com.google.android.material.materialswitch.MaterialSwitch(this).apply { text="Attendance automation enabled"; isChecked=Store.enabled(this@MainActivity); setTextColor(ink); setOnCheckedChangeListener { _,checked -> Store.setEnabled(this@MainActivity,checked); if (!checked) { stopService(Intent(this@MainActivity,MonitorService::class.java)); WindowAlarm.cancel(this@MainActivity); Store.today(this@MainActivity)?.let { Store.transition(this@MainActivity,it.day,setOf(Store.PENDING),Store.CANCELLED,"Automation disabled by user") } } else startMonitoring(); refresh() } }; add(monitor,monitorSwitch)
         button(monitor,"Start / resume monitoring") { startMonitoring() }
-        add(monitor,text("${Store.config(this).summary()} · ${Store.config(this).radius.toInt()} m radius\nOne check-in per day",14f,muted))
+        add(monitor,text("${Store.config(this).summary()} · ${Store.activePoint(this)?.radius?.toInt() ?: 0} m radius\nOne IN and one OUT per day",14f,muted))
             }
             "Permissions" -> { val perms=panel("Android permissions")
         button(perms,"Grant precise location / start monitoring") { startMonitoring() }
@@ -262,12 +263,12 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
             }
             "Office configuration" -> {
                 val dest=panel("Office details"); val name=edit(dest,"Office name",cfg.name); addressField=edit(dest,"Office address",cfg.address)
-                lat=field("Latitude"); lon=field("Longitude"); val d=Store.destination(this) ?: Destination(11.16091040942473,77.60765003370867); lat.setText(d.lat.toString()); lon.setText(d.lon.toString()); add(dest,text("Latitude",13f,muted)); add(dest,lat); add(dest,text("Longitude",13f,muted)); add(dest,lon)
+                lat=field("Latitude"); lon=field("Longitude"); val d=Store.primaryLocation(this) ?: Destination(11.16091040942473,77.60765003370867); lat.setText(d.lat.toString()); lon.setText(d.lon.toString()); add(dest,text("Latitude",13f,muted)); add(dest,lat); add(dest,text("Longitude",13f,muted)); add(dest,lon)
                 val radius=edit(dest,"Radius in metres (50–500)",cfg.radius.toString())
                 button(dest,"Find coordinates from address") { lookup() }; button(dest,"Use current location") { currentPin() }; button(dest,"Choose pin on map") { mapPicker() }
                 button(dest,"Confirm and save office") { val pin=entered(); val rad=radius.text.toString().toDoubleOrNull(); if(pin==null || rad==null || rad !in 50.0..500.0 || name.text.isBlank() || addressField.text.isBlank()) toast("Enter valid office details") else AlertDialog.Builder(this).setTitle("Confirm actual office pin").setMessage("${pin.lat}, ${pin.lon}").setNegativeButton("Cancel",null).setPositiveButton("Save") { _,_ -> save(cfg.copy(name=name.text.toString().trim(),address=addressField.text.toString().trim(),radius=rad),pin) }.show() }
             }
-            "Attendance schedule" -> { val p=panel("Working hours · IST"); val start=edit(p,"Start (HH:mm)",cfg.start.toString()); val end=edit(p,"End (HH:mm)",cfg.end.toString()); val days=(1..7).associateWith { d -> CheckBox(this).apply { text=java.time.DayOfWeek.of(d).name; setTextColor(ink); isChecked=d in cfg.days; add(p,this) } }; button(p,"Save schedule") { val a=runCatching { java.time.LocalTime.parse(start.text.toString()) }.getOrNull(); val b=runCatching { java.time.LocalTime.parse(end.text.toString()) }.getOrNull(); val selected=days.filterValues { it.isChecked }.keys; if(a==null || b==null || !a.isBefore(b) || selected.isEmpty()) toast("Choose valid same-day hours and at least one day") else save(cfg.copy(start=a,end=b,days=selected)) } }
+            "Attendance schedule" -> attendanceSchedulePage(cfg)
             "WhatsApp settings" -> { val wa=panel("Delivery"); val group=edit(wa,"Exact group title",cfg.group); val template=edit(wa,"Message template · {time}",cfg.template); access=text("",13f,muted); add(wa,access)
         autoSwitch=com.google.android.material.materialswitch.MaterialSwitch(this).apply { text="Attempt automatic WhatsApp sending"; setTextColor(ink); isChecked=Store.auto(this@MainActivity); setOnCheckedChangeListener { _,checked -> Store.setAuto(this@MainActivity,checked); refresh() } }; add(wa,autoSwitch)
         add(wa,text("Enable only if this exact chat title is unique and belongs to your attendance group. Sending does not open WhatsApp. Delivery is not guaranteed.",13f,muted))
@@ -278,6 +279,199 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         refresh()
         if(screen in livePages) startPresence()
     }
+    /** Attendance Schedule layout aligned to the supplied reference screenshot.
+     * Views bind to the existing Config and save through Store.saveConfig().
+     */
+    private fun attendanceSchedulePage(cfg: Store.Config) {
+        val pale = if (dark) Color.rgb(34, 58, 49) else Color.rgb(239, 247, 243)
+        val deepGreen = if (dark) green else Color.rgb(0, 92, 52)
+        fun card(): LinearLayout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(17), dp(16), dp(17))
+            background = rounded(surface, 22)
+            elevation = dp(1).toFloat()
+            body.addView(this, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(16) })
+        }
+        fun horizontal(parent: LinearLayout): LinearLayout = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            parent.addView(this, LinearLayout.LayoutParams(-1, -2))
+        }
+        fun image(res: Int, size: Int = 23): ImageView = ImageView(this).apply {
+            setImageResource(res)
+            setColorFilter(deepGreen)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            layoutParams = LinearLayout.LayoutParams(dp(size), dp(size))
+        }
+        fun section(parent: LinearLayout, title: String, icon: Int) {
+            val header = horizontal(parent)
+            header.setPadding(dp(12), dp(11), dp(12), dp(11))
+            header.background = rounded(pale, 16)
+            header.addView(image(icon))
+            header.addView(text(title, 17f, ink, true), LinearLayout.LayoutParams(0, -2, 1f).apply { leftMargin = dp(12) })
+        }
+        fun timeCard(parent: LinearLayout, label: String, initial: java.time.LocalTime): () -> java.time.LocalTime {
+            var picked = initial
+            val box = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(12), dp(12), dp(8), dp(12))
+                background = GradientDrawable().apply {
+                    setColor(surface); cornerRadius = dp(18).toFloat()
+                    setStroke(dp(1), if (dark) Color.rgb(65, 79, 72) else Color.rgb(228, 232, 229))
+                }
+                isClickable = true
+                isFocusable = true
+            }
+            val title = text(label, 13f, muted)
+            box.addView(title)
+            val content = horizontal(box)
+            content.addView(image(R.drawable.ic_history, 21))
+            val value = text(Store.formatTime(picked), 19f, deepGreen, true)
+            content.addView(value, LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dp(9) })
+            box.setOnClickListener {
+                android.app.TimePickerDialog(this, { _, hour, minute ->
+                    picked = java.time.LocalTime.of(hour, minute)
+                    value.text = Store.formatTime(picked)
+                }, picked.hour, picked.minute, false).show()
+            }
+            parent.addView(box, LinearLayout.LayoutParams(0, -2, 1f))
+            return { picked }
+        }
+        fun timeRow(parent: LinearLayout, begin: java.time.LocalTime, finish: java.time.LocalTime): Pair<() -> java.time.LocalTime, () -> java.time.LocalTime> {
+            val row = horizontal(parent)
+            val beginControl = timeCard(row, "Start Time", begin)
+            // A small center gutter, keeping equal-width time cards on narrow devices.
+            row.addView(View(this), LinearLayout.LayoutParams(dp(10), dp(1)))
+            val endControl = timeCard(row, "End Time", finish)
+            return beginControl to endControl
+        }
+
+        // Header card: matches the compact icon-and-subtitle design.
+        val intro = card()
+        val introRow = horizontal(intro)
+        val iconBox = LinearLayout(this).apply {
+            gravity = android.view.Gravity.CENTER
+            background = rounded(pale, 18)
+            addView(image(R.drawable.ic_history, 30))
+        }
+        introRow.addView(iconBox, LinearLayout.LayoutParams(dp(62), dp(62)))
+        val introText = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        introText.addView(text("IN & OUT Schedule", 21f, deepGreen, true))
+        introText.addView(text("Configure attendance time windows", 13f, muted))
+        introRow.addView(introText, LinearLayout.LayoutParams(0, -2, 1f).apply { leftMargin = dp(14) })
+
+        val inCard = card()
+        section(inCard, "IN (Check-In) Window", R.drawable.ic_sun)
+        val inRow = timeRow(inCard, cfg.start, cfg.end)
+
+        val outToggleCard = card()
+        val outToggleRow = horizontal(outToggleCard)
+        outToggleRow.addView(image(R.drawable.ic_send))
+        val outLabels = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        outLabels.addView(text("Automatically send OUT", 16f, ink, true))
+        outLabels.addView(text("Send OUT when you leave the selected point", 12f, muted))
+        outToggleRow.addView(outLabels, LinearLayout.LayoutParams(0, -2, 1f).apply { leftMargin = dp(12) })
+        val outSwitch = com.google.android.material.materialswitch.MaterialSwitch(this).apply {
+            isChecked = cfg.autoOut
+            contentDescription = "Automatically send OUT"
+        }
+        outToggleRow.addView(outSwitch)
+
+        val outCard = card()
+        section(outCard, "OUT (Check-Out) Window", R.drawable.ic_send)
+        val outRow = timeRow(outCard, cfg.outStart, cfg.outEnd)
+        fun updateOutEnabled() {
+            outCard.alpha = if (outSwitch.isChecked) 1f else 0.56f
+            // Keep time cards editable before enabling automatic OUT.
+        }
+        outSwitch.setOnCheckedChangeListener { _, _ -> updateOutEnabled() }
+        updateOutEnabled()
+
+        val notice = LinearLayout(this).apply {
+            gravity = android.view.Gravity.TOP
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(dp(14), dp(15), dp(14), dp(15))
+            background = rounded(pale, 18)
+        }
+        notice.addView(image(R.drawable.ic_info, 22))
+        notice.addView(text("OUT requires a confirmed IN today, accurate GPS inside the selected point, then at least 30 seconds of confirmed departure beyond the geofence. No message is sent on GPS loss.", 13f, ink), LinearLayout.LayoutParams(0, -2, 1f).apply { leftMargin = dp(12) })
+        body.addView(notice, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(18) })
+
+        val daysCard = card()
+        val daysTitle = horizontal(daysCard)
+        daysTitle.addView(image(R.drawable.ic_history))
+        daysTitle.addView(text("Working Days", 17f, ink, true), LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dp(12) })
+        // Compact equal-width day chips: 4 on the first row, 3 on the second.
+        // Remove the platform checkbox drawable, which otherwise forces labels
+        // like Mon/Wed/Thu to wrap on narrow phones.
+        val checks = mutableMapOf<Int, CheckBox>()
+        val labels = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+        val daysContainer = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+        }
+        for (rowIndex in 0..1) {
+            val daysRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = android.view.Gravity.CENTER_VERTICAL
+            }
+            daysContainer.addView(daysRow, LinearLayout.LayoutParams(-1, -2).apply {
+                if (rowIndex == 1) topMargin = dp(9)
+            })
+            for (columnIndex in 0..3) {
+                val index = rowIndex * 4 + columnIndex
+                if (index >= labels.size) {
+                    daysRow.addView(View(this), LinearLayout.LayoutParams(0, dp(44), 1f))
+                    continue
+                }
+                val day = index + 1
+                val label = labels[index]
+                val cb = CheckBox(this).apply {
+                    buttonDrawable = null // Use the full chip width for its label.
+                    textSize = 12f
+                    isSingleLine = true
+                    maxLines = 1
+                    gravity = android.view.Gravity.CENTER
+                    minWidth = 0
+                    minimumWidth = 0
+                    minHeight = dp(44)
+                    minimumHeight = dp(44)
+                    includeFontPadding = false
+                    setPadding(dp(2), 0, dp(2), 0)
+                    isChecked = day in cfg.days
+                    fun updateChip() {
+                        text = if (isChecked) "✓ $label" else "□ $label"
+                        setTextColor(if (isChecked) Color.WHITE else ink)
+                        background = rounded(if (isChecked) deepGreen else tile, 13)
+                    }
+                    updateChip()
+                    setOnCheckedChangeListener { _, _ -> updateChip() }
+                    contentDescription = "$label working day"
+                }
+                checks[day] = cb
+                daysRow.addView(cb, LinearLayout.LayoutParams(0, dp(44), 1f).apply {
+                    leftMargin = dp(3)
+                    rightMargin = dp(3)
+                })
+            }
+        }
+        daysCard.addView(daysContainer, LinearLayout.LayoutParams(-1, -2).apply {
+            topMargin = dp(18)
+        })
+
+        val actions = card()
+        button(actions, "Save Attendance Schedule") {
+            val inStart = inRow.first(); val inEnd = inRow.second()
+            val outStart = outRow.first(); val outEnd = outRow.second()
+            val selectedDays = checks.filterValues { it.isChecked }.keys
+            if (!inStart.isBefore(inEnd) || !outStart.isBefore(outEnd) || selectedDays.isEmpty()) {
+                toast("Choose valid same-day IN/OUT windows and at least one working day")
+            } else {
+                save(cfg.copy(start = inStart, end = inEnd, outStart = outStart, outEnd = outEnd,
+                    autoOut = outSwitch.isChecked, days = selectedDays))
+            }
+        }
+    }
+
     private val appearancePrefs get() = getSharedPreferences("appearance_v47", MODE_PRIVATE)
     private fun appearanceFlag(key:String, fallback:Boolean)=appearancePrefs.getBoolean(key,fallback)
     private fun appearanceChoice(key:String, fallback:Int)=appearancePrefs.getInt(key,fallback)
@@ -411,7 +605,7 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         recordSignature=""; renderRecords()
     }
     private data class DisplayRecord(val at:String,val kind:String,val state:String,val detail:String)
-    private fun records()=(Store.history(this).map { DisplayRecord(it.at,"Automatic",it.state,"${it.message}\n${it.group}\n${it.detail}") } + Store.manualHistory(this).map { DisplayRecord(it.at,"Manual",it.state,"${it.message}\n${it.group}\n${it.location}") }).sortedByDescending { it.at }
+    private fun records()=(Store.history(this).map { DisplayRecord(it.at,"Automatic",it.state,"${it.message}\n${it.group}\n${it.detail}") } + Store.manualHistory(this).map { DisplayRecord(it.at,"Manual ${it.type} Time",it.state,"${it.message}\n${it.group}\n${it.location}") }).sortedByDescending { it.at }
     private fun renderRecords() {
         val all=records(); val signature="$expandedRecords:$recordPage:"+all.toString(); if(signature==recordSignature) return; recordSignature=signature
         recordsPanel.removeAllViews()
@@ -438,29 +632,197 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
     }
     private fun recordDetails(r:DisplayRecord) { AlertDialog.Builder(this).setTitle(r.kind+" attendance").setMessage("${r.at}\n${r.state}\n${r.detail}").setPositiveButton("Close",null).show() }
     private fun workplaceLocations() {
-        val p=panel("Additional workplace locations")
-        val list=Store.extraLocations(this)
-        list.forEachIndexed { i,w ->
-            button(p,"${w.name} · ${w.radius.toInt()} m") { editWorkplace(i,w) }
+        val activeId = Store.activePoint(this)?.id
+        val points = Store.locationPoints(this)
+        val edge = if (dark) Color.rgb(60, 82, 74) else Color.rgb(220, 231, 224)
+        val activeBackground = if (dark) Color.rgb(27, 66, 51) else Color.rgb(230, 246, 236)
+        val subdued = if (dark) Color.rgb(28, 42, 37) else Color.WHITE
+
+        fun outline(fill: Int, borderColor: Int, radius: Int = 22): GradientDrawable =
+            GradientDrawable().apply {
+                setColor(fill)
+                cornerRadius = dp(radius).toFloat()
+                setStroke(dp(1), borderColor)
+            }
+
+        add(body, text("Manage your saved locations and select one for attendance monitoring.", 14f, ink).apply {
+            setPadding(dp(3), dp(2), dp(3), dp(8))
+        })
+
+        val section = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(14), dp(15), dp(14), dp(15))
+            background = outline(surface, edge, 24)
         }
-        button(p,"Add workplace location") { editWorkplace(-1,null) }
+        body.addView(section, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12); bottomMargin = dp(20) })
+        val heading = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL }
+        heading.addView(homeIcon(R.drawable.ic_location, green), LinearLayout.LayoutParams(dp(28), dp(28)))
+        heading.addView(text("Saved Locations", 18f, ink, true), LinearLayout.LayoutParams(0, -2, 1f).apply { leftMargin = dp(12) })
+        heading.addView(text("${points.size} ${if (points.size == 1) "Point" else "Points"}", 12f, green, true).apply {
+            background = rounded(if (dark) Color.rgb(43, 85, 67) else mint, 20)
+            setPadding(dp(11), dp(6), dp(11), dp(6))
+        })
+        section.addView(heading, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(14) })
+
+        points.forEach { point ->
+            val selected = point.id == activeId
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = android.view.Gravity.CENTER_VERTICAL
+                minimumHeight = dp(78)
+                setPadding(dp(12), dp(10), dp(9), dp(10))
+                background = outline(if (selected) activeBackground else subdued, if (selected) green else edge, 18)
+                isClickable = true
+                isFocusable = true
+                contentDescription = "${point.name}, radius ${point.radius.toInt()} metres${if (selected) ", active" else ""}"
+                setOnClickListener {
+                    if (!selected && Store.selectPoint(this@MainActivity, point.id)) {
+                        MonitorService.wakeRunning()
+                        if (Store.enabled(this@MainActivity) && fine()) startMonitoring()
+                        show("Location Points")
+                    }
+                }
+            }
+            val radio = RadioButton(this).apply {
+                isChecked = selected
+                isClickable = false
+                isFocusable = false
+                buttonTintList = android.content.res.ColorStateList.valueOf(if (selected) green else muted)
+                setPadding(0, 0, 0, 0)
+            }
+            row.addView(radio, LinearLayout.LayoutParams(dp(38), dp(44)))
+            row.addView(View(this).apply { setBackgroundColor(if (selected) green else edge) }, LinearLayout.LayoutParams(dp(1), dp(42)).apply { marginEnd = dp(12) })
+            val detail = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            detail.addView(text(point.name, 15f, ink, true).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END })
+            detail.addView(text("Radius: ${point.radius.toInt()} m", 12f, muted).apply { setPadding(0, dp(4), 0, 0) })
+            row.addView(detail, LinearLayout.LayoutParams(0, -2, 1f))
+            if (selected) {
+                row.addView(text("✓ Active", 11f, if (dark) Color.WHITE else green, true).apply {
+                    background = rounded(if (dark) Color.rgb(31, 113, 77) else mint, 18)
+                    setPadding(dp(9), dp(7), dp(9), dp(7))
+                }, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(4) })
+            }
+            val more = TextView(this).apply {
+                text = "⋮"
+                textSize = 23f
+                gravity = android.view.Gravity.CENTER
+                setTextColor(ink)
+                contentDescription = "Options for ${point.name}"
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { anchor ->
+                    val popup = PopupMenu(this@MainActivity, anchor)
+                    popup.menu.add("Edit point").setOnMenuItemClickListener {
+                        if (point.id == "primary") show("Office configuration")
+                        else {
+                            val index = Store.extraLocations(this@MainActivity).indexOfFirst { it.id == point.id }
+                            if (index >= 0) editWorkplace(index, point)
+                        }
+                        true
+                    }
+                    if (point.id != "primary") popup.menu.add("Delete point").setOnMenuItemClickListener {
+                        AlertDialog.Builder(this@MainActivity)
+                            .setTitle("Delete ${point.name}?")
+                            .setMessage("This saved location point will be removed. Existing attendance records are preserved.")
+                            .setNegativeButton("Cancel", null)
+                            .setPositiveButton("Delete") { _, _ ->
+                                val existing = Store.extraLocations(this@MainActivity).toMutableList()
+                                val removeAt = existing.indexOfFirst { it.id == point.id }
+                                if (removeAt >= 0) {
+                                    if (Store.activePointId(this@MainActivity) == point.id) Store.selectPoint(this@MainActivity, "primary")
+                                    existing.removeAt(removeAt)
+                                    if (Store.saveExtra(this@MainActivity, existing)) {
+                                        MonitorService.wakeRunning()
+                                        show("Location Points")
+                                    } else toast("Unable to delete location point")
+                                }
+                            }.show()
+                        true
+                    }
+                    popup.show()
+                }
+            }
+            row.addView(more, LinearLayout.LayoutParams(dp(36), dp(48)).apply { marginStart = dp(4) })
+            section.addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
+        }
+
+        fun actionCard(label: String, sub: String, iconId: Int, onClick: () -> Unit) {
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = android.view.Gravity.CENTER_VERTICAL
+                minimumHeight = dp(75)
+                setPadding(dp(18), dp(13), dp(15), dp(13))
+                background = outline(surface, edge, 20)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { onClick() }
+            }
+            row.addView(homeIcon(iconId, green), LinearLayout.LayoutParams(dp(30), dp(30)).apply { marginEnd = dp(15) })
+            val labels = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            labels.addView(text(label, 15f, ink, true))
+            labels.addView(text(sub, 12f, muted).apply { setPadding(0, dp(5), 0, 0) })
+            row.addView(labels, LinearLayout.LayoutParams(0, -2, 1f))
+            row.addView(homeIcon(R.drawable.ic_chevron, ink), LinearLayout.LayoutParams(dp(21), dp(21)))
+            body.addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(14) })
+        }
+        actionCard("Add Location Point", "Create a new location with radius", R.drawable.ic_add_point) { editWorkplace(-1, null) }
+        actionCard("Import Google Maps Link", "Add a location from a Google Maps link", R.drawable.ic_maps_link) { showLocationLinkInput() }
+    }
+    private fun showLocationLinkInput() {
+        val f=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL;setPadding(dp(18),dp(12),dp(18),dp(12)) }
+        val url=edit(f,"Paste Google Maps location URL","https://")
+        AlertDialog.Builder(this).setTitle("Import Location Point")
+            .setView(f).setNegativeButton("Cancel",null).setPositiveButton("Import") { _,_ ->
+                importCoordinates(url.text.toString()) { xy -> show("Location Points");editWorkplace(-1,null,xy) }
+            }.show()
     }
     private fun editWorkplace(index:Int,w:Store.Workplace?, imported:Pair<Double,Double>?=null) {
         val form=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setPadding(dp(18),dp(8),dp(18),dp(8)) }
-        val name=edit(form,"Name",w?.name ?: ""); val latitude=edit(form,"Latitude",imported?.first?.toString() ?: w?.lat?.toString() ?: ""); val longitude=edit(form,"Longitude",imported?.second?.toString() ?: w?.lon?.toString() ?: ""); val radius=edit(form,"Radius (m)",w?.radius?.toString() ?: "100")
-        button(form,"Use current location") { captureExtra { fix -> latitude.setText(fix.latitude.toString()); longitude.setText(fix.longitude.toString()) } }
-        button(form,"Paste location link") {
+        val name=edit(form,"Point name",w?.name ?: "")
+        val latitude=edit(form,"Latitude (filled automatically)",imported?.first?.toString() ?: w?.lat?.toString() ?: "")
+        val longitude=edit(form,"Longitude (filled automatically)",imported?.second?.toString() ?: w?.lon?.toString() ?: "")
+        val radius=edit(form,"Geofence radius (m)",w?.radius?.toString() ?: "100")
+        button(form,"Use current GPS location") { captureExtra { fix -> latitude.setText(fix.latitude.toString()); longitude.setText(fix.longitude.toString()) } }
+        button(form,"Paste Google Maps link") {
             val clip=getSystemService(ClipboardManager::class.java).primaryClip?.getItemAt(0)?.coerceToText(this)?.toString().orEmpty()
-            importCoordinates(clip) { xy -> latitude.setText(xy.first.toString()); longitude.setText(xy.second.toString()) }
+            if(clip.isBlank()) { toast("Copy a Google Maps link first") }
+            else importCoordinates(clip) { xy -> latitude.setText(xy.first.toString());longitude.setText(xy.second.toString()) }
         }
-        val enabled=CheckBox(this).apply { text="Enabled"; isChecked=w?.enabled ?: true }; form.addView(enabled)
-        val dialog=AlertDialog.Builder(this).setTitle("Workplace location").setView(ScrollView(this).apply { addView(form) }).setNegativeButton("Cancel",null).setPositiveButton("Save",null).apply { if(index>=0) setNeutralButton("Remove") { _,_ -> Store.saveExtra(this@MainActivity,Store.extraLocations(this@MainActivity).filterIndexed { i,_ -> i!=index }); show("Workplace locations") } }.create()
+        val link=edit(form,"Or paste a Maps link here","")
+        button(form,"Resolve link") {
+            importCoordinates(link.text.toString()) { xy -> latitude.setText(xy.first.toString());longitude.setText(xy.second.toString()) }
+        }
+        val dialog=AlertDialog.Builder(this).setTitle("Location Point")
+            .setView(ScrollView(this).apply { addView(form) })
+            .setNegativeButton("Cancel",null).setPositiveButton("Save",null).apply {
+                if(index>=0) setNeutralButton("Delete") { _,_ ->
+                    val items=Store.extraLocations(this@MainActivity).toMutableList()
+                    val old=items.getOrNull(index)
+                    if(old!=null) {
+                        if(Store.activePointId(this@MainActivity)==old.id) Store.selectPoint(this@MainActivity,"primary")
+                        items.removeAt(index);Store.saveExtra(this@MainActivity,items)
+                    }
+                    MonitorService.wakeRunning();show("Location Points")
+                }
+            }.create()
         dialog.setOnShowListener { dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-            val x=latitude.text.toString().toDoubleOrNull(); val y=longitude.text.toString().toDoubleOrNull(); val r=radius.text.toString().toDoubleOrNull()
-            if(name.text.isBlank() || x==null || y==null || r==null || x !in -90.0..90.0 || y !in -180.0..180.0 || r !in 10.0..10000.0) { toast("Enter valid name, coordinates and radius"); return@setOnClickListener }
-            val items=Store.extraLocations(this).toMutableList(); val item=Store.Workplace(name.text.toString(),x,y,r,enabled.isChecked); if(index<0) items.add(item) else items[index]=item
-            if(Store.saveExtra(this,items)) { dialog.dismiss(); show("Workplace locations") } else toast("Save failed")
-        } }; dialog.show()
+            val x=latitude.text.toString().toDoubleOrNull()
+            val y=longitude.text.toString().toDoubleOrNull()
+            val r=radius.text.toString().toDoubleOrNull()
+            if(name.text.isBlank() || x==null || y==null || r==null || !x.isFinite() || !y.isFinite() || !r.isFinite() || x !in -90.0..90.0 || y !in -180.0..180.0 || r !in 10.0..10000.0) {
+                toast("Import or confirm a valid map point and radius");return@setOnClickListener
+            }
+            val items=Store.extraLocations(this).toMutableList()
+            val id=w?.id?.takeIf { it.isNotBlank() } ?: java.util.UUID.randomUUID().toString()
+            val item=Store.Workplace(name.text.toString().trim(),x,y,r,true,id)
+            if(index<0) items.add(item) else items[index]=item
+            if(Store.saveExtra(this,items)) {
+                dialog.dismiss()
+                // A new point is saved but not automatically activated.
+                MonitorService.wakeRunning()
+                show("Location Points")
+            } else toast("Could not save location point")
+        } };dialog.show()
     }
     private var pendingCapture: ((Location)->Unit)?=null
     private fun captureExtra(result:(Location)->Unit) {
@@ -482,13 +844,25 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         if(engine.start(1000L,true)) handler.postDelayed(timeout,30_000L) else finish(true)
     }
     private fun importCoordinates(raw:String, result:(Pair<Double,Double>)->Unit) {
-        val decoded=Uri.decode(raw)
-        val pair=LocationImport.parse(decoded)
-        if(pair!=null) result(pair) else toast("No coordinates found. Open short links in Maps and share a coordinate link or copy latitude, longitude.")
+        val source=raw.trim()
+        if(source.isBlank()) { toast("Paste a Google Maps URL or coordinates");return }
+        val immediate=LocationImport.parse(source)
+        if(immediate!=null) { result(immediate); return }
+        toast("Resolving map location…")
+        executor.execute {
+            val pair=LocationImport.resolve(source)
+            runOnUiThread {
+                if(isDestroyed) return@runOnUiThread
+                if(pair!=null) result(pair)
+                else AlertDialog.Builder(this).setTitle("Cannot extract location")
+                    .setMessage("This link did not expose a precise pin. Open it in Maps, select the location pin, and share a coordinate-containing link. No point was saved.")
+                    .setPositiveButton("OK",null).show()
+            }
+        }
     }
     private fun handleLocationIntent(i:Intent?) {
         val raw=when(i?.action) { Intent.ACTION_VIEW -> i.dataString; Intent.ACTION_SEND -> i.getStringExtra(Intent.EXTRA_TEXT); else -> null } ?: return
-        importCoordinates(raw) { xy -> show("Workplace locations"); editWorkplace(-1,null,xy) }
+        importCoordinates(raw) { xy -> show("Location Points"); editWorkplace(-1,null,xy) }
     }
     override fun onNewIntent(intent:Intent) { super.onNewIntent(intent); setIntent(intent); handleLocationIntent(intent) }
     private inner class HomeArt(private val radar:Boolean): android.graphics.drawable.Drawable() {
@@ -510,6 +884,18 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         override fun setColorFilter(filter:android.graphics.ColorFilter?) { paint.colorFilter=filter }
         override fun getOpacity()=android.graphics.PixelFormat.TRANSLUCENT
     }
+    // 12-hour clock picker displays AM/PM; LocalTime is stored internally without ambiguity.
+    private fun timeChoice(p:LinearLayout,label:String,initial:java.time.LocalTime):()->java.time.LocalTime {
+        var picked=initial
+        val b=button(p,"$label: ${Store.formatTime(initial)}") { }
+        b.setOnClickListener {
+            android.app.TimePickerDialog(this,{ _,hour,minute ->
+                picked=java.time.LocalTime.of(hour,minute)
+                b.text="$label: ${Store.formatTime(picked)}"
+            },picked.hour,picked.minute,false).show()
+        }
+        return { picked }
+    }
     private fun save(cfg: Store.Config, d: Destination? = null) { if(Store.saveConfig(this,cfg,d)) { if(Store.enabled(this) && Store.destination(this)!=null) { WindowAlarm.schedule(this,true); if(fine()) startMonitoring() }; toast("Settings saved"); show("Settings") } else toast("Save failed") }
     override fun onSaveInstanceState(outState: Bundle) { outState.putString("page",page); super.onSaveInstanceState(outState) }
     override fun onBackPressed() { if(page=="Home") super.onBackPressed() else show(if(page in listOf("Settings","Today's Attendance")) "Home" else "Settings") }
@@ -522,7 +908,29 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         val layout=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; addView(text("Tap map to choose pin · © OpenStreetMap contributors",12f)); addView(map,LinearLayout.LayoutParams(-1,dp(360))) }
         val dialog=AlertDialog.Builder(this).setTitle("Select office location").setView(layout).setNegativeButton("Cancel",null).setPositiveButton("Use pin") { _,_ -> lat.setText(marker.position.latitude.toString()); lon.setText(marker.position.longitude.toString()) }.create(); dialog.setOnDismissListener { map.onPause(); map.onDetach() }; map.onResume(); dialog.show()
     }
-    override fun onResume() { super.onResume(); BackgroundSender.check(this); resumed=true; handler.removeCallbacks(update); handler.post(update); startPresence() }
+    override fun onResume() {
+        super.onResume()
+        BackgroundSender.check(this)
+        resumed=true
+        handler.removeCallbacks(update)
+        handler.post(update)
+        startPresence()
+        ensureAttendanceMonitoring()
+    }
+
+    /** Recover monitoring whenever GeoNotify is opened, without duplicating attendance. */
+    private fun ensureAttendanceMonitoring() {
+        if (!Store.enabled(this) || Store.destination(this) == null || !fine()) return
+        if (MonitorService.wakeRunning()) return
+        try {
+            startForegroundService(Intent(this, MonitorService::class.java))
+            android.util.Log.i("GeoNotifyMonitor", "Monitoring startup requested from foreground")
+        } catch (e: Exception) {
+            val reason = "Monitoring startup failed: ${e.javaClass.simpleName}"
+            Store.status(this, reason)
+            android.util.Log.e("GeoNotifyMonitor", reason, e)
+        }
+    }
     override fun onPause() { resumed=false; cancelPin?.invoke(); stopPresence(); handler.removeCallbacks(update); super.onPause() }
     override fun onDestroy() { cancelPin?.invoke(); stopPresence(); pulse?.cancel(); executor.shutdownNow(); super.onDestroy() }
     private fun refresh() {
@@ -631,26 +1039,55 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         menu.show()
     }
     private fun newManual() {
-        val cfg=Store.config(this)
-        val t=Rule.now()
-        renderPresence()
-        val location=presence.text.toString()
-        val duplicate=Store.today(this)!=null || Store.manualHistory(this).any { it.at.startsWith(t.toLocalDate().toString()) }
-        val warning=buildString {
-            if(location!="You're at the office") append("\n\nLocation warning: $location. This is not a verified office check-in.")
-            if(duplicate) append("\n\nDuplicate warning: an attendance record or manual attempt already exists today. Check the group before sending.")
-            if(Store.enabled(this@MainActivity) && cfg.eligible(t)) append("\n\nAutomatic attendance may also run during this window.")
+        // Test/manual mode: precisely two actions; no time-picker or unrelated controls.
+        val chooser = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20),dp(12),dp(20),dp(16))
         }
-        AlertDialog.Builder(this).setTitle("Manual attendance")
-            .setMessage("Group: ${cfg.group}\nMessage: ${Rule.message(t,cfg.template)}\n\nGeoNotify will queue a background send. No WhatsApp screen will open.$warning")
-            .setNegativeButton("Cancel",null).setPositiveButton("Send now") { _,_ ->
-                val record=Store.recordManual(this,t,cfg,location)
-                if(record==null) { toast("Could not save manual attempt"); return@setPositiveButton }
-                if (BackgroundSender.isEnabled(this)) {
-                    if (Store.sendTransition(this,record.id,setOf("PREPARED"),Store.PENDING,"User requested automatic manual send")) { toast("WhatsApp send queued"); BackgroundSender.pump(this) }
-                    refresh(); return@setPositiveButton
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("Manual attendance · Test mode")
+            .setView(chooser)
+            .create()
+        button(chooser,"IN Time") { dialog.dismiss(); confirmManual("IN") }
+        button(chooser,"OUT Time") { dialog.dismiss(); confirmManual("OUT") }
+        dialog.show()
+    }
+
+    private fun confirmManual(type: String) {
+        val cfg = Store.config(this)
+        val t = Rule.now()
+        renderPresence()
+        val location = if (::presence.isInitialized) presence.text.toString() else "Location not verified"
+        val existing = Store.manualHistory(this).filter {
+            it.at.startsWith(t.toLocalDate().toString()) && it.type == type &&
+            it.state in setOf(Store.PENDING,Store.ATTEMPT,Store.CLICKED,Store.ACCEPTED,"USER_CONFIRMED")
+        }
+        val automaticIn = type == "IN" && Store.today(this) != null
+        val duplicate = existing.isNotEmpty() || automaticIn
+        val msg = if (type == "OUT") Rule.message(t,"Out Time : {time}") else Rule.message(t,cfg.template)
+        val warning = buildString {
+            if (location != "You're at the office") append("\n\nLocation warning: $location. Manual attendance is not a verified office check-in.")
+            if (duplicate) append("\n\nA $type Time attendance may already exist today. Check the WhatsApp group before sending again.")
+            if (type == "IN" && Store.enabled(this@MainActivity) && cfg.eligible(t)) append("\n\nAutomatic IN attendance may also run during this window.")
+        }
+        AlertDialog.Builder(this)
+            .setTitle(if(type=="IN") "Confirm IN Time" else "Confirm OUT Time")
+            .setMessage("Group: ${cfg.group}\nMessage: $msg\n\nThis queues a background WhatsApp send. No WhatsApp screen will open.$warning")
+            .setNegativeButton("Cancel",null)
+            .setPositiveButton("Send now") { _,_ ->
+                // Do not create another pending send for the same attendance type.
+                if (duplicate) { toast("$type Time already recorded or pending; review attendance records"); return@setPositiveButton }
+                val record=Store.recordManual(this,t,cfg,location,type)
+                if(record==null) { toast("Could not save manual $type Time attempt"); return@setPositiveButton }
+                if(BackgroundSender.isEnabled(this)) {
+                    if(Store.sendTransition(this,record.id,setOf("PREPARED"),Store.PENDING,"User requested manual $type Time")) {
+                        toast("$type Time queued for WhatsApp")
+                        BackgroundSender.pump(this)
+                    }
+                } else {
+                    Store.manualState(this,record.id,Store.MANUAL)
+                    toast("Link WhatsApp in Settings first")
                 }
-                Store.manualState(this,record.id,Store.MANUAL); toast("Link WhatsApp in settings first")
                 refresh()
             }.show()
     }
