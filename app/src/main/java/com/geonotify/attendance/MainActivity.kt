@@ -226,6 +226,13 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         androidx.core.view.ViewCompat.requestApplyInsets(outer)
         if(appearanceFlag("motion",true)) { body.alpha=0f; body.translationY=dp(8).toFloat(); body.animate().alpha(1f).translationY(0f).setDuration(200).start() }
         if(screen in livePages) homeHeader()
+        else if(screen=="Office configuration") {
+            val h = LinearLayout(this).apply { gravity = android.view.Gravity.CENTER_VERTICAL }
+            h.addView(ImageButton(this).apply { setImageResource(R.drawable.ic_back); setColorFilter(ink); background=ripple(); contentDescription="Back"; setOnClickListener { show("Settings") } }, LinearLayout.LayoutParams(dp(46), dp(52)))
+            val titles=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; addView(text("Office Details",24f,ink,true)); addView(text("Add or update your office location",14f,muted)) }
+            h.addView(titles,LinearLayout.LayoutParams(0,-2,1f).apply { leftMargin=dp(10) })
+            body.addView(h,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(23) })
+        }
         else if(screen=="Appearance") {
             val row=LinearLayout(this).apply { gravity=android.view.Gravity.CENTER_VERTICAL }; row.addView(ImageButton(this).apply { setImageResource(R.drawable.ic_back); setColorFilter(ink); background=ripple(); contentDescription="Back"; setOnClickListener { show("Settings") } },LinearLayout.LayoutParams(dp(40),dp(48))); val labels=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; addView(text("Appearance",23f,ink,true)); addView(text("Personalize the look and feel of GeoNotify",12f,muted)) }; row.addView(labels,LinearLayout.LayoutParams(0,-2,1f)); row.addView(homeIcon(if(dark) R.drawable.ic_moon_theme else R.drawable.ic_sun),LinearLayout.LayoutParams(dp(32),dp(32))); body.addView(row,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(18) })
         } else {
@@ -255,13 +262,7 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         add(monitor,text("${Store.config(this).summary()} · ${Store.activePoint(this)?.radius?.toInt() ?: 0} m radius\nOne IN and one OUT per day",14f,muted))
             }
             "Permissions" -> permissionsPage()
-            "Office configuration" -> {
-                val dest=panel("Office details"); val name=edit(dest,"Office name",cfg.name); addressField=edit(dest,"Office address",cfg.address)
-                lat=field("Latitude"); lon=field("Longitude"); val d=Store.primaryLocation(this) ?: Destination(11.16091040942473,77.60765003370867); lat.setText(d.lat.toString()); lon.setText(d.lon.toString()); add(dest,text("Latitude",13f,muted)); add(dest,lat); add(dest,text("Longitude",13f,muted)); add(dest,lon)
-                val radius=edit(dest,"Radius in metres (50–500)",cfg.radius.toString())
-                button(dest,"Find coordinates from address") { lookup() }; button(dest,"Use current location") { currentPin() }; button(dest,"Choose pin on map") { mapPicker() }
-                button(dest,"Confirm and save office") { val pin=entered(); val rad=radius.text.toString().toDoubleOrNull(); if(pin==null || rad==null || rad !in 50.0..500.0 || name.text.isBlank() || addressField.text.isBlank()) toast("Enter valid office details") else AlertDialog.Builder(this).setTitle("Confirm actual office pin").setMessage("${pin.lat}, ${pin.lon}").setNegativeButton("Cancel",null).setPositiveButton("Save") { _,_ -> save(cfg.copy(name=name.text.toString().trim(),address=addressField.text.toString().trim(),radius=rad),pin) }.show() }
-            }
+            "Office configuration" -> officeDetailsPage(cfg)
             "Attendance schedule" -> attendanceSchedulePage(cfg)
             "WhatsApp settings" -> { val wa=panel("Delivery"); val group=edit(wa,"Exact group title",cfg.group); val template=edit(wa,"Message template · {time}",cfg.template); access=text("",13f,muted); add(wa,access)
         autoSwitch=com.google.android.material.materialswitch.MaterialSwitch(this).apply { text="Attempt automatic WhatsApp sending"; setTextColor(ink); isChecked=Store.auto(this@MainActivity); setOnCheckedChangeListener { _,checked -> Store.setAuto(this@MainActivity,checked); refresh() } }; add(wa,autoSwitch)
@@ -273,6 +274,89 @@ class MainActivity : androidx.appcompat.app.AppCompatActivity() {
         refresh()
         if(screen in livePages) startPresence()
     }
+    /** Office Details layout. Uses the existing geocoding, GPS, map picker, and save logic. */
+    private fun officeDetailsPage(cfg: Store.Config) {
+        val border = if (dark) Color.rgb(58, 77, 70) else Color.rgb(217, 229, 223)
+        val cardColor = if (dark) Color.rgb(19, 36, 31) else Color.WHITE
+        val iconSurface = if (dark) Color.rgb(15, 66, 45) else Color.rgb(225, 244, 233)
+        val iconTint = if (dark) Color.rgb(146, 240, 182) else Color.rgb(17, 114, 73)
+        fun boxBg(radius: Int = 20) = GradientDrawable().apply {
+            setColor(cardColor); cornerRadius=dp(radius).toFloat(); setStroke(dp(1),border)
+        }
+        fun symbol(iconId:Int):View = FrameLayout(this).apply {
+            background=rounded(iconSurface,13)
+            addView(homeIcon(iconId,iconTint),FrameLayout.LayoutParams(dp(29),dp(29),android.view.Gravity.CENTER))
+        }
+        fun editor(label:String,value:String,iconId:Int,numeric:Boolean=false):EditText {
+            val row=LinearLayout(this).apply { gravity=android.view.Gravity.CENTER_VERTICAL; minimumHeight=dp(82); background=boxBg(); setPadding(dp(12),dp(10),dp(12),dp(10)) }
+            row.addView(symbol(iconId),LinearLayout.LayoutParams(dp(49),dp(49)))
+            val column=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
+            column.addView(text(label,13f,muted))
+            val entry=EditText(this).apply {
+                setText(value); textSize=16f; setTextColor(ink); setHintTextColor(muted)
+                background=null; setPadding(0,dp(2),0,0); minHeight=dp(35)
+                setSingleLine(label!="Office Address")
+                if(numeric) inputType=android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL or android.text.InputType.TYPE_NUMBER_FLAG_SIGNED
+                else inputType=android.text.InputType.TYPE_CLASS_TEXT or (if(label=="Office Address") android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE else android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
+            }
+            column.addView(entry,LinearLayout.LayoutParams(-1,-2))
+            row.addView(column,LinearLayout.LayoutParams(0,-2,1f).apply { leftMargin=dp(14) })
+            body.addView(row,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(11) })
+            return entry
+        }
+        val officeName=editor("Office Name",cfg.name,R.drawable.ic_office)
+        addressField=editor("Office Address",cfg.address,R.drawable.ic_location)
+        val d=Store.primaryLocation(this) ?: Destination(11.16091040942473,77.60765003370867)
+        // Coordinates appear side by side, but remain fully editable by the user.
+        val coordRow=LinearLayout(this).apply { isBaselineAligned=false; orientation=LinearLayout.HORIZONTAL }
+        fun coord(label:String,value:String):EditText {
+            val card=LinearLayout(this).apply { gravity=android.view.Gravity.CENTER_VERTICAL; background=boxBg(); setPadding(dp(9),dp(12),dp(9),dp(12)) }
+            card.addView(symbol(R.drawable.ic_perm_location),LinearLayout.LayoutParams(dp(39),dp(43)))
+            val column=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; addView(text(label,12f,muted)) }
+            val v=EditText(this).apply { setText(value); setTextColor(ink); textSize=15f; setSingleLine(true); background=null; setPadding(0,0,0,0); inputType=android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL or android.text.InputType.TYPE_NUMBER_FLAG_SIGNED }
+            column.addView(v,LinearLayout.LayoutParams(-1,-2))
+            card.addView(column,LinearLayout.LayoutParams(0,-2,1f).apply { leftMargin=dp(8) })
+            coordRow.addView(card,LinearLayout.LayoutParams(0,-2,1f).apply { if(label=="Longitude") leftMargin=dp(10) })
+            return v
+        }
+        lat=coord("Latitude",d.lat.toString()); lon=coord("Longitude",d.lon.toString())
+        body.addView(coordRow,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(11) })
+        val radius=editor("Radius (metres)",cfg.radius.toString(),R.drawable.ic_location,true)
+        add(body,text("Allowed radius: 50–500 metres",12f,muted).apply { gravity=android.view.Gravity.END })
+        val separator=View(this).apply { setBackgroundColor(border) }
+        body.addView(separator,LinearLayout.LayoutParams(-1,dp(1)).apply { topMargin=dp(20); bottomMargin=dp(16) })
+        add(body,text("Set Location",17f,ink,true))
+        fun locationAction(title:String,sub:String,iconId:Int,action:()->Unit) {
+            val card=LinearLayout(this).apply { gravity=android.view.Gravity.CENTER_VERTICAL; background=boxBg(18); setPadding(dp(13),dp(11),dp(12),dp(11)); minimumHeight=dp(72); isClickable=true; isFocusable=true; foreground=ripple(18); setOnClickListener { action() } }
+            card.addView(symbol(iconId),LinearLayout.LayoutParams(dp(47),dp(47)))
+            val column=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; addView(text(title,15f,ink,true)); addView(text(sub,12f,muted)) }
+            card.addView(column,LinearLayout.LayoutParams(0,-2,1f).apply { leftMargin=dp(13) })
+            card.addView(homeIcon(R.drawable.ic_chevron,ink),LinearLayout.LayoutParams(dp(22),dp(22)))
+            body.addView(card,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(12) })
+        }
+        locationAction("Find coordinates from address","Get latitude & longitude from the address",R.drawable.ic_perm_location) { lookup() }
+        locationAction("Use current location","Fill with your current GPS location",R.drawable.ic_send) { currentPin() }
+        locationAction("Choose pin on map","Select a location directly on the map",R.drawable.ic_location) { mapPicker() }
+        val saveButton=com.google.android.material.button.MaterialButton(this).apply {
+            text="✓  Confirm and Save Office"; isAllCaps=false; textSize=16f
+            cornerRadius=dp(24); setTextColor(Color.WHITE)
+            backgroundTintList=android.content.res.ColorStateList.valueOf(if(dark) Color.rgb(29, 123, 78) else green)
+            minimumHeight=dp(55)
+            setOnClickListener {
+                val pin=entered(); val rad=radius.text.toString().trim().toDoubleOrNull()
+                if(pin==null || rad==null || rad !in 50.0..500.0 || officeName.text.isBlank() || addressField.text.isBlank()) {
+                    toast("Enter valid office details and a radius between 50 and 500 m")
+                } else {
+                    AlertDialog.Builder(this@MainActivity).setTitle("Confirm actual office pin")
+                        .setMessage("${pin.lat}, ${pin.lon}\nRadius: ${rad.toInt()} m\n\nVerify this location before saving.")
+                        .setNegativeButton("Cancel",null)
+                        .setPositiveButton("Save") { _,_ -> save(cfg.copy(name=officeName.text.toString().trim(),address=addressField.text.toString().trim(),radius=rad),pin) }.show()
+                }
+            }
+        }
+        body.addView(saveButton,LinearLayout.LayoutParams(-1,dp(57)).apply { topMargin=dp(27); bottomMargin=dp(18) })
+    }
+
     /** Reference-style permissions hub; permission actions remain Android-system controlled. */
     private fun permissionsPage() {
         add(body, text("Grant the required permissions for reliable attendance monitoring.", 15f, muted))

@@ -48,15 +48,33 @@ object WindowAlarm {
             else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,millis,pending(c))
         } catch (_: SecurityException) { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,millis,pending(c)) }
         scheduled=millis
+        android.util.Log.i("GeoNotifyMonitor", "Next attendance wake: $next (exact=${Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()})")
     }
     fun cancel(c: Context) { scheduled=0L; c.getSystemService(AlarmManager::class.java).cancel(pending(c)) }
 }
+// GeoNotify scheduled-background-recovery-v1
 class WindowReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context,intent: Intent) {
-        if (!Store.enabled(context) || Store.destination(context)==null) return
+    override fun onReceive(context: Context, intent: Intent) {
+        // An alarm is one-shot. Re-arm the next IN/OUT wake before starting work;
+        // otherwise a denied foreground start can silently lose the next day's alarm.
+        WindowAlarm.schedule(context, true)
+        if (!Store.enabled(context) || Store.destination(context) == null) return
+        android.util.Log.i("GeoNotifyMonitor", "Attendance window alarm received")
         if (MonitorService.wakeRunning()) return
-        if (context.checkSelfPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION)!=PackageManager.PERMISSION_GRANTED) { Store.status(context,"Open GeoNotify to resume monitoring"); return }
-        try { context.startForegroundService(Intent(context,MonitorService::class.java)) } catch (_: Exception) { Store.status(context,"Open GeoNotify to resume monitoring") }
+        if (context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED ||
+            context.checkSelfPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            Store.status(context, "Scheduled start blocked: precise/background location required")
+            android.util.Log.w("GeoNotifyMonitor", "Scheduled start: location permission missing")
+            return
+        }
+        try {
+            context.startForegroundService(Intent(context, MonitorService::class.java))
+            android.util.Log.i("GeoNotifyMonitor", "Scheduled foreground service start requested")
+        } catch (e: Exception) {
+            val reason = "Scheduled monitoring start denied: ${e.javaClass.simpleName}"
+            Store.status(context, reason)
+            android.util.Log.e("GeoNotifyMonitor", reason, e)
+        }
     }
 }
 
@@ -213,9 +231,31 @@ class MonitorService : Service(), LocationListener {
 
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
-        if (!Store.enabled(context) || Store.destination(context) == null) return
-        if (context.checkSelfPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION) != PackageManager.PERMISSION_GRANTED || context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) { Store.status(context,"Open GeoNotify after restart; background location permission missing"); return }
-        try { context.startForegroundService(Intent(context,MonitorService::class.java)) } catch (_: Exception) { Store.status(context,"Open GeoNotify to restart monitoring") }
+        val accepted = setOf(
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED,
+            AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED
+        )
+        if (intent.action !in accepted || !Store.enabled(context) || Store.destination(context) == null) return
+        // AlarmManager alarms do not survive a device reboot. Restore before trying
+        // the foreground service; the latter can be blocked by Android/Realme UI.
+        WindowAlarm.schedule(context, true)
+        android.util.Log.i("GeoNotifyMonitor", "Rearmed monitoring after ${intent.action}")
+        if (context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED ||
+            context.checkSelfPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            Store.status(context, "Scheduled monitoring needs precise + background location")
+            return
+        }
+        if (MonitorService.wakeRunning()) return
+        try {
+            context.startForegroundService(Intent(context, MonitorService::class.java))
+            android.util.Log.i("GeoNotifyMonitor", "Recovery foreground start requested")
+        } catch (e: Exception) {
+            Store.status(context, "Monitoring scheduled; foreground start blocked: ${e.javaClass.simpleName}")
+            android.util.Log.e("GeoNotifyMonitor", "Recovery foreground start blocked", e)
+        }
     }
 }
+
